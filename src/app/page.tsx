@@ -3,6 +3,7 @@
 import { QuizForm } from '@/components/quiz-form';
 import { Moon, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 interface Star {
   id: number;
@@ -29,7 +30,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background">
+    <div className="relative min-h-screen w-full overflow-hidden bg-background font-sans text-foreground">
       <div className="absolute inset-0 z-0">
         {stars.map((star) => (
           <div
@@ -52,32 +53,38 @@ export default function Home() {
         `}</style>
       </div>
 
-      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 md:p-12">
+      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-4xl mx-auto">
-          <header className="text-center mb-8 md:mb-12">
-            <div className="flex justify-center items-center gap-4 mb-4">
-              <Moon className="w-8 h-8 sm:w-10 sm:h-10 text-accent" />
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold tracking-tight">
-                Sleep Savior Quiz
-              </h1>
-              <Star className="w-8 h-8 sm:w-10 sm:h-10 text-accent" />
-            </div>
-            <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-              Uncover the secrets to a restful night. Answer a few questions to
-              receive your personalized sleep analysis and science-backed
-              recommendations.
-            </p>
-          </header>
-
           <QuizForm />
-
-          <footer className="text-center mt-12 text-sm text-muted-foreground">
-            <p>
-              &copy; {new Date().getFullYear()} Sleep Savior. All Rights
-              Reserved.
-            </p>
-          </footer>
         </div>
+        
+        <div className="w-full max-w-4xl mx-auto mt-12">
+            <div className="bg-card/50 backdrop-blur-sm border border-border rounded-lg p-8">
+                <h3 className="text-xl font-bold text-center mb-6 text-foreground">Depoimento real</h3>
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                    <div className="flex-shrink-0 flex flex-col items-center">
+                        <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-2xl font-bold text-primary-foreground mb-2">
+                           CM
+                        </div>
+                        <p className="font-bold">Carlos Mendes</p>
+                        <p className="text-sm text-muted-foreground">São Paulo, SP</p>
+                    </div>
+                    <div className="text-center sm:text-left">
+                        <div className="flex justify-center sm:justify-start items-center mb-2">
+                            {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />)}
+                        </div>
+                        <p className="text-muted-foreground italic">"Depois de 2 anos tentando de tudo para dormir, incluindo remédios fortes, encontrei este programa. Em apenas 9 dias, já conseguia adormecer em menos de 15 minutos. A técnica de respiração 4-7-8 mudou minha vida completamente!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer className="text-center mt-12 text-sm text-muted-foreground">
+            <p>
+              &copy; {new Date().getFullYear()} Sleep Savior. Todos os direitos
+              reservados.
+            </p>
+        </footer>
       </main>
     </div>
   );

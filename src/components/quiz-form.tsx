@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { getPersonalizedSleepRecommendations } from "@/ai/flows/personalized-sleep-recommendations";
 
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -28,7 +29,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
@@ -41,93 +41,99 @@ import {
   ThumbsUp,
   ThumbsDown,
   Bed,
-  Clock,
-  Book,
-  Laptop,
+  Hourglass,
+  Cog,
+  Cloud,
   User,
   Mail,
   Sparkles,
+  Check,
+  Star,
+  Clock,
+  ArrowRight,
 } from "lucide-react";
 
 const quizQuestions: QuizQuestion[] = [
   {
-    id: "feeling",
-    question: "How do you typically feel when you wake up?",
-    type: "image-choice",
+    id: "mainProblem",
+    question: "Qual é o seu principal problema com o sono?",
+    description: "Esta informação nos ajudará a criar um perfil personalizado para resolver sua insônia.",
+    type: "radio-card",
     options: [
       {
-        value: "Refreshed",
-        label: "Refreshed & Energized",
-        image: "https://picsum.photos/400/300?random=1",
-        "data-ai-hint": "happy person",
+        value: "Dificuldade para Adormecer",
+        label: "Dificuldade para Adormecer",
+        description: "Levo mais de 30 minutos para conseguir pegar no sono",
+        icon: Bed,
       },
       {
-        value: "Slightly Tired",
-        label: "Slightly Tired",
-        image: "https://picsum.photos/400/300?random=2",
-        "data-ai-hint": "yawning person",
+        value: "Despertares Noturnos",
+        label: "Despertares Noturnos",
+        description: "Acordo várias vezes durante a noite e tenho dificuldade para voltar a dormir",
+        icon: Hourglass,
+        badge: "Mais Comum",
       },
       {
-        value: "Groggy",
-        label: "Groggy & Disoriented",
-        image: "https://picsum.photos/400/300?random=3",
-        "data-ai-hint": "confused person",
+        value: "Despertar Precoce",
+        label: "Despertar Precoce",
+        description: "Acordo muito cedo e não consigo voltar a dormir",
+        icon: Cog,
       },
       {
-        value: "Exhausted",
-        label: "Completely Exhausted",
-        image: "https://picsum.photos/400/300?random=4",
-        "data-ai-hint": "tired person",
+        value: "Sono Não Reparador",
+        label: "Sono Não Reparador",
+        description: "Durmo, mas acordo cansado como se não tivesse descansado",
+        icon: Cloud,
       },
     ],
   },
   {
     id: "fallAsleepTime",
-    question: "On average, how long does it take you to fall asleep?",
+    question: "Em média, quanto tempo você leva para adormecer?",
     type: "radio",
     options: [
-      { value: "< 15 minutes", label: "Less than 15 minutes" },
-      { value: "15-30 minutes", label: "15-30 minutes" },
-      { value: "30-60 minutes", label: "30-60 minutes" },
-      { value: "> 60 minutes", label: "More than 60 minutes" },
+      { value: "< 15 minutos", label: "Menos de 15 minutos" },
+      { value: "15-30 minutos", label: "15-30 minutos" },
+      { value: "30-60 minutos", label: "30-60 minutos" },
+      { value: "> 60 minutos", label: "Mais de 60 minutos" },
     ],
   },
   {
     id: "nightAwakenings",
-    question: "How many times do you wake up during the night?",
+    question: "Quantas vezes você acorda durante a noite?",
     type: "radio",
     options: [
-      { value: "0-1 times", label: "0-1 times" },
-      { value: "2-3 times", label: "2-3 times" },
-      { value: "More than 3 times", label: "More than 3 times" },
+      { value: "0-1 vezes", label: "0-1 vezes" },
+      { value: "2-3 vezes", label: "2-3 vezes" },
+      { value: "Mais de 3 vezes", label: "Mais de 3 vezes" },
     ],
   },
   {
     id: "preBedActivity",
-    question: "What's your primary activity in the hour before bed?",
+    question: "Qual é a sua principal atividade na hora antes de dormir?",
     type: "image-choice",
     options: [
       {
-        value: "Reading a book",
-        label: "Reading a Book",
+        value: "Lendo um livro",
+        label: "Lendo um Livro",
         image: "https://picsum.photos/400/300?random=5",
         "data-ai-hint": "reading book",
       },
       {
-        value: "Using electronics",
-        label: "Using Electronics",
+        value: "Usando eletrônicos",
+        label: "Usando Eletrônicos",
         image: "https://picsum.photos/400/300?random=6",
         "data-ai-hint": "phone screen",
       },
       {
-        value: "Working or studying",
-        label: "Working or Studying",
+        value: "Trabalhando ou estudando",
+        label: "Trabalhando ou Estudando",
         image: "https://picsum.photos/400/300?random=7",
         "data-ai-hint": "late work",
       },
       {
-        value: "Relaxing (meditation, etc.)",
-        label: "Relaxing Activities",
+        value: "Relaxando (meditação, etc.)",
+        label: "Atividades Relaxantes",
         image: "https://picsum.photos/400/300?random=8",
         "data-ai-hint": "meditation peace",
       },
@@ -135,9 +141,10 @@ const quizQuestions: QuizQuestion[] = [
   },
 ];
 
+
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
+  name: z.string().min(2, { message: "O nome deve ter pelo menos 2 caracteres." }),
+  email: z.string().email({ message: "Por favor, insira um endereço de e-mail válido." }),
 });
 
 type Stage = "quiz" | "form" | "loading" | "results";
@@ -146,6 +153,8 @@ type AIResult = {
   recommendations: string;
   scientificStudy: string;
 };
+
+const STEPS = [1, 2, 3, 4, 5];
 
 export function QuizForm() {
   const [stage, setStage] = useState<Stage>("quiz");
@@ -159,15 +168,16 @@ export function QuizForm() {
     defaultValues: { name: "", email: "" },
   });
 
+  const handleNext = () => {
+    if (currentQuestionIndex < quizQuestions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    } else {
+      setStage("form");
+    }
+  };
+
   const handleAnswerSelect = (questionId: string, value: string) => {
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
-    setTimeout(() => {
-      if (currentQuestionIndex < quizQuestions.length - 1) {
-        setCurrentQuestionIndex(currentQuestionIndex + 1);
-      } else {
-        setStage("form");
-      }
-    }, 300);
   };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
@@ -186,12 +196,12 @@ export function QuizForm() {
       setAiResult(result);
       setStage("results");
     } catch (error) {
-      console.error("AI processing failed:", error);
+      console.error("Falha no processamento da IA:", error);
       toast({
         variant: "destructive",
-        title: "Error",
+        title: "Erro",
         description:
-          "Failed to generate recommendations. Please try again later.",
+          "Falha ao gerar recomendações. Por favor, tente novamente mais tarde.",
       });
       setStage("form");
     }
@@ -207,31 +217,54 @@ export function QuizForm() {
   
   const getHabitFeedback = useMemo(() => {
     const feedback = [];
-    if(answers.feeling && ['Groggy', 'Exhausted'].includes(answers.feeling)) {
-      feedback.push({ icon: ThumbsDown, text: "Waking up tired is a clear sign your sleep quality is low.", isGood: false });
+    if(answers.mainProblem && ['Despertar Precoce', 'Sono Não Reparador'].includes(answers.mainProblem as string)) {
+       feedback.push({ icon: ThumbsDown, text: "Problemas como despertar precoce ou sono não reparador indicam uma qualidade de sono deficiente.", isGood: false });
     }
-    if(answers.fallAsleepTime && ['30-60 minutes', '> 60 minutes'].includes(answers.fallAsleepTime)) {
-      feedback.push({ icon: ThumbsDown, text: "Taking a long time to fall asleep can indicate issues like stress or poor sleep hygiene.", isGood: false });
+    if(answers.fallAsleepTime && ['30-60 minutos', '> 60 minutos'].includes(answers.fallAsleepTime as string)) {
+      feedback.push({ icon: ThumbsDown, text: "Levar muito tempo para adormecer pode indicar problemas como estresse ou má higiene do sono.", isGood: false });
     } else if (answers.fallAsleepTime) {
-      feedback.push({ icon: ThumbsUp, text: "Falling asleep quickly is a great sign of a healthy sleep cycle.", isGood: true });
+      feedback.push({ icon: ThumbsUp, text: "Adormecer rapidamente é um ótimo sinal de um ciclo de sono saudável.", isGood: true });
     }
-    if(answers.preBedActivity && ['Using electronics', 'Working or studying'].includes(answers.preBedActivity)) {
-      feedback.push({ icon: ThumbsDown, text: "Blue light from screens and work-related stress can disrupt your ability to fall asleep.", isGood: false });
+    if(answers.preBedActivity && ['Usando eletrônicos', 'Trabalhando ou estudando'].includes(answers.preBedActivity as string)) {
+      feedback.push({ icon: ThumbsDown, text: "A luz azul das telas e o estresse relacionado ao trabalho podem atrapalhar sua capacidade de adormecer.", isGood: false });
     } else if (answers.preBedActivity) {
-      feedback.push({ icon: ThumbsUp, text: "Relaxing before bed is an excellent habit for better sleep.", isGood: true });
+      feedback.push({ icon: ThumbsUp, text: "Relaxar antes de dormir é um excelente hábito para um sono melhor.", isGood: true });
     }
     return feedback;
   }, [answers]);
 
   const renderQuiz = () => {
     const question = quizQuestions[currentQuestionIndex];
-    const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
-
+    
     return (
       <Card className="w-full bg-card/70 backdrop-blur-sm border-accent/20">
         <CardHeader>
-          <Progress value={progress} className="w-full h-2 bg-primary/20 [&>div]:bg-accent" />
-          <CardTitle className="text-2xl pt-4 font-headline">{question.question}</CardTitle>
+           <div className="flex items-center justify-center space-x-2 mb-4">
+              {STEPS.map((step, index) => (
+                <div key={step} className="flex items-center">
+                  <div
+                    className={cn(
+                      "w-8 h-8 rounded-full flex items-center justify-center font-bold",
+                      index === currentQuestionIndex ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                    )}
+                  >
+                    {step}
+                  </div>
+                  {index < STEPS.length - 1 && (
+                     <div className="w-8 h-px bg-border"></div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center">
+                <Badge className="mb-4 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
+                    <Clock className="w-4 h-4 mr-2" />
+                    Padrão de Sono
+                </Badge>
+              <CardTitle className="text-2xl font-headline">{question.question}</CardTitle>
+              {question.description && <CardDescription className="max-w-md mx-auto mt-2">{question.description}</CardDescription>}
+            </div>
         </CardHeader>
         <CardContent>
           {question.type === "image-choice" ? (
@@ -241,9 +274,9 @@ export function QuizForm() {
                   key={option.value}
                   onClick={() => handleAnswerSelect(question.id, option.value)}
                   className={cn(
-                    "cursor-pointer transition-all duration-300 hover:shadow-accent/40 hover:shadow-lg hover:-translate-y-1",
+                    "cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1 relative",
                     answers[question.id] === option.value
-                      ? "border-accent ring-2 ring-accent"
+                      ? "border-primary ring-2 ring-primary"
                       : "border-border"
                   )}
                 >
@@ -258,9 +291,48 @@ export function QuizForm() {
                     />
                     <p className="p-4 text-center font-medium">{option.label}</p>
                   </CardContent>
+                  {answers[question.id] === option.value && (
+                    <div className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
+                        <Check className="w-4 h-4" />
+                    </div>
+                  )}
                 </Card>
               ))}
             </div>
+          ) : question.type === 'radio-card' ? (
+             <RadioGroup
+              onValueChange={(value) => handleAnswerSelect(question.id, value)}
+              value={answers[question.id]}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              {question.options.map((option) => (
+                <Label
+                  key={option.value}
+                  htmlFor={option.value}
+                  className={cn(
+                    "cursor-pointer transition-all duration-300 rounded-lg border p-4 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1 flex flex-col items-start gap-4 relative",
+                    answers[question.id] === option.value
+                      ? "border-primary ring-2 ring-primary"
+                      : "border-border"
+                  )}
+                >
+                    <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center gap-3">
+                            {option.icon && <option.icon className="w-6 h-6 text-primary" />}
+                            <h3 className="font-semibold">{option.label}</h3>
+                        </div>
+                        {option.badge && <Badge className="bg-yellow-400/20 text-yellow-500 border-yellow-400/30">{option.badge}</Badge>}
+                    </div>
+                  <p className="text-sm text-muted-foreground ml-9">{option.description}</p>
+                  <RadioGroupItem value={option.value} id={option.value} className="sr-only"/>
+                   {answers[question.id] === option.value && (
+                    <div className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
+                        <Check className="w-4 h-4" />
+                    </div>
+                  )}
+                </Label>
+              ))}
+            </RadioGroup>
           ) : (
             <RadioGroup
               onValueChange={(value) => handleAnswerSelect(question.id, value)}
@@ -279,6 +351,27 @@ export function QuizForm() {
             </RadioGroup>
           )}
         </CardContent>
+        <CardFooter className="flex-col gap-8">
+            <Button 
+                onClick={handleNext} 
+                disabled={!answers[question.id]}
+                className="w-full sm:w-auto"
+            >
+                Continuar
+                <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+            <div className="flex flex-col items-center gap-4 text-center">
+                <div className="flex items-center -space-x-2">
+                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
+                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
+                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40} height={40}/>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                    <p>Junte-se a mais de <span className="font-bold text-foreground">10.000+</span> usuários</p>
+                    <p>que transformaram suas noites de sono.</p>
+                </div>
+            </div>
+        </CardFooter>
       </Card>
     );
   };
@@ -287,10 +380,9 @@ export function QuizForm() {
     <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20">
       <CardHeader className="text-center">
         <Sparkles className="mx-auto h-10 w-10 text-accent" />
-        <CardTitle className="text-3xl font-headline">Almost There!</CardTitle>
+        <CardTitle className="text-3xl font-headline">Quase lá!</CardTitle>
         <CardDescription>
-          Enter your details to unlock your personalized sleep report and a free
-          preview of the Sleep Savior manual.
+          Insira seus dados para desbloquear seu relatório de sono personalizado e uma prévia gratuita do manual Sleep Savior.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -301,11 +393,11 @@ export function QuizForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nome</FormLabel>
                   <FormControl>
                     <div className="relative">
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="Your Name" {...field} className="pl-10" />
+                      <Input placeholder="Seu Nome" {...field} className="pl-10" />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -321,7 +413,7 @@ export function QuizForm() {
                   <FormControl>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="your.email@example.com" {...field} className="pl-10" />
+                      <Input placeholder="seu.email@exemplo.com" {...field} className="pl-10" />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -329,7 +421,7 @@ export function QuizForm() {
               )}
             />
             <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-              Get My Results
+              Obter Meus Resultados
             </Button>
           </form>
         </Form>
@@ -340,8 +432,8 @@ export function QuizForm() {
   const renderLoading = () => (
     <div className="flex flex-col items-center justify-center gap-4 text-center p-8">
       <Loader2 className="h-16 w-16 animate-spin text-accent" />
-      <h2 className="text-2xl font-headline">Analyzing your sleep profile...</h2>
-      <p className="text-muted-foreground">Our AI is crafting your personalized recommendations.</p>
+      <h2 className="text-2xl font-headline">Analisando seu perfil de sono...</h2>
+      <p className="text-muted-foreground">Nossa IA está elaborando suas recomendações personalizadas.</p>
     </div>
   );
   
@@ -350,10 +442,10 @@ export function QuizForm() {
       <Card className="text-center bg-transparent border-none shadow-none">
         <CardHeader>
           <CardTitle className="text-4xl font-headline">
-            Your Personalized Sleep Report
+            Seu Relatório de Sono Personalizado
           </CardTitle>
           <CardDescription>
-            Here are your AI-powered insights for a better night's sleep.
+            Aqui estão suas percepções baseadas em IA para uma noite de sono melhor.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -362,7 +454,7 @@ export function QuizForm() {
         <Card className="bg-card/70 backdrop-blur-sm">
           <CardHeader className="flex-row items-center gap-4">
             <Lightbulb className="w-8 h-8 text-accent" />
-            <CardTitle className="m-0">Your Recommendations</CardTitle>
+            <CardTitle className="m-0">Suas Recomendações</CardTitle>
           </CardHeader>
           <CardContent className="prose prose-invert prose-sm max-w-none text-card-foreground/90">
             <p>{aiResult?.recommendations}</p>
@@ -372,7 +464,7 @@ export function QuizForm() {
         <Card className="bg-card/70 backdrop-blur-sm">
           <CardHeader className="flex-row items-center gap-4">
             <BrainCircuit className="w-8 h-8 text-accent" />
-            <CardTitle className="m-0">Why It Matters: A Scientific Look</CardTitle>
+            <CardTitle className="m-0">Por Que Isso Importa: Uma Visão Científica</CardTitle>
           </CardHeader>
           <CardContent className="prose prose-invert prose-sm max-w-none text-card-foreground/90">
             <p>{aiResult?.scientificStudy}</p>
@@ -382,7 +474,7 @@ export function QuizForm() {
 
        <Card className="bg-card/70 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>Your Sleep Habits at a Glance</CardTitle>
+          <CardTitle>Seus Hábitos de Sono em Resumo</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {getHabitFeedback.map((item, index) => (
@@ -397,22 +489,22 @@ export function QuizForm() {
       <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
         <CardHeader>
           <FileText className="w-8 h-8 text-accent" />
-          <CardTitle>Preview the Sleep Savior Manual</CardTitle>
+          <CardTitle>Prévia do Manual Sleep Savior</CardTitle>
           <CardDescription className="text-primary-foreground/80">
-            Your results are just the beginning. Our full manual provides a comprehensive guide to mastering your sleep.
+            Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="p-4 bg-black/20 rounded-lg italic">
-            "Chapter 3: The Wind-Down Ritual. Discover how a structured evening routine can signal to your brain that it's time for sleep, reducing sleep latency and improving deep sleep duration..."
+            "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir, reduzindo a latência do sono e melhorando a duração do sono profundo..."
           </div>
         </CardContent>
         <CardFooter className="flex-col sm:flex-row gap-4">
             <Button className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
-                Get Your Full Manual
+                Obtenha Seu Manual Completo
             </Button>
             <Button variant="outline" onClick={restartQuiz} className="w-full sm:w-auto text-white border-white/50 hover:bg-white/10 hover:text-white">
-                Retake the Quiz
+                Refazer o Quiz
             </Button>
         </CardFooter>
       </Card>

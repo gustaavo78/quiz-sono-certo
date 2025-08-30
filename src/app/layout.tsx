@@ -3,8 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sleep Savior Quiz',
-  description: 'Discover your path to better sleep with our personalized quiz.',
+  title: 'Quiz Salvador do Sono',
+  description: 'Descubra o seu caminho para um sono melhor com nosso quiz personalizado.',
 };
 
 export default function RootLayout({
