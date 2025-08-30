@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { QuizQuestion, Answers } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { getPersonalizedSleepRecommendations } from "@/ai/flows/personalized-sleep-recommendations";
+import { saveLead } from "@/lib/firebase";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -183,6 +184,9 @@ export function QuizForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setStage("loading");
     try {
+      // Save lead to Firestore before getting recommendations
+      await saveLead(values.name, values.email);
+
       const quizResponses = Object.entries(answers)
         .map(([key, value]) => {
           const question = quizQuestions.find((q) => q.id === key);
@@ -196,12 +200,12 @@ export function QuizForm() {
       setAiResult(result);
       setStage("results");
     } catch (error) {
-      console.error("Falha no processamento da IA:", error);
+      console.error("Falha no processamento da IA ou ao salvar o lead:", error);
       toast({
         variant: "destructive",
         title: "Erro",
         description:
-          "Falha ao gerar recomendações. Por favor, tente novamente mais tarde.",
+          "Falha ao processar sua solicitação. Por favor, tente novamente mais tarde.",
       });
       setStage("form");
     }
