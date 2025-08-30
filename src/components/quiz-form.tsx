@@ -432,7 +432,7 @@ export function QuizForm() {
       </CardContent>
     </Card>
   );
-  
+
   const renderLoading = () => (
     <div className="flex flex-col items-center justify-center gap-4 text-center p-8">
       <Loader2 className="h-16 w-16 animate-spin text-accent" />
@@ -496,7 +496,7 @@ export function QuizForm() {
           <CardTitle>Prévia do Manual Sleep Savior</CardTitle>
           <CardDescription className="text-primary-foreground/80">
             Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
-          </dCardDescription>
+          </d>
         </CardHeader>
         <CardContent>
           <div className="p-4 bg-black/20 rounded-lg italic">
