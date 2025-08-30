@@ -496,7 +496,7 @@ export function QuizForm() {
           <CardTitle>Prévia do Manual Sleep Savior</CardTitle>
           <CardDescription className="text-primary-foreground/80">
             Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
-          </d>
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="p-4 bg-black/20 rounded-lg italic">
