@@ -56,88 +56,88 @@ import {
 const quizQuestions: QuizQuestion[] = [
   {
     id: 'sleepPattern',
-    question: 'Sua noite parece mais uma batalha do que um descanso?',
-    description: 'Selecione o desafio que mais destrói seu sono. Isso nos ajuda a identificar a raiz do problema.',
+    question: 'Qual destes descreve melhor a sua luta noturna?',
+    description: 'Seja honesto. Entender a raiz do problema é o primeiro passo para a cura.',
     type: 'radio-card',
     options: [
       {
         value: 'Mente Inquieta',
-        label: 'Mente Inquieta',
-        description: 'Meu cérebro não desliga. Fico repassando o dia e as preocupações.',
+        label: 'A Mente que Não Desliga',
+        description: 'Seu cérebro parece um trem desgovernado de pensamentos e preocupações?',
         icon: BrainCircuit,
       },
       {
         value: 'Despertares Constantes',
-        label: 'Despertares Constantes',
-        description: 'Acordo no meio da noite e o sono simplesmente desaparece.',
+        label: 'O Alarme no Meio da Noite',
+        description: 'Você acorda várias vezes e o sono simplesmente foge de você?',
         icon: Hourglass,
-        badge: 'Sinal de Alerta',
+        badge: 'Sinal Crítico',
       },
       {
         value: 'Cansaço ao Acordar',
-        label: 'Cansaço ao Acordar',
-        description: 'Não importa quanto eu durma, sempre acordo sem energia.',
+        label: 'O Falso Descanso',
+        description: 'Mesmo após 8 horas deitado, você acorda como se tivesse corrido uma maratona?',
         icon: Cloud,
       },
       {
         value: 'Dificuldade para Começar',
-        label: 'Dificuldade para Começar',
-        description: 'Levo uma eternidade para conseguir adormecer, mesmo exausto.',
+        label: 'A Batalha para Adormecer',
+        description: 'Exausto, mas leva uma eternidade para finalmente apagar?',
         icon: Bed,
       },
     ],
   },
   {
     id: 'sleepQualityPerception',
-    question: 'Você sente que seu sono realmente recupera suas energias?',
-    description: 'A percepção de qualidade é um indicador chave de problemas ocultos.',
+    question: 'Seu sono está realmente te "recarregando" ou apenas "passando tempo"?',
+    description: 'Sua percepção da qualidade do sono é um forte indicador de problemas invisíveis.',
     type: 'radio',
     options: [
-      { value: 'Sim, acordo renovado', label: 'Sim, acordo renovado e pronto para o dia' },
-      { value: 'Às vezes', label: 'Às vezes, mas poderia ser melhor' },
-      { value: 'Raramente', label: 'Raramente, sinto que mal dormi' },
-      { value: 'Nunca', label: 'Nunca. Acordo mais cansado do que quando deitei' },
+      { value: 'Sim, acordo renovado', label: 'Acordo 100% renovado, pronto para o dia' },
+      { value: 'Às vezes', label: 'É uma roleta-russa, às vezes sim, outras não' },
+      { value: 'Raramente', label: 'Sinto que meu corpo apenas "pausou", não descansou' },
+      { value: 'Nunca', label: 'Acordo mais destruído do que quando fui para a cama' },
     ],
   },
   {
     id: 'dailyImpact',
-    question: 'Como a falta de sono está impactando seu dia a dia?',
-    description: 'Seja honesto. O prejuízo pode ser maior do que você imagina.',
+    question: 'Como a sua falta de sono está sabotando seu dia a dia?',
+    description: 'O prejuízo é real e pode estar custando mais caro do que você imagina.',
     type: 'radio',
     options: [
-      { value: 'Falta de Foco e Memória', label: 'Sinto dificuldade de me concentrar e lembrar das coisas' },
-      { value: 'Irritabilidade e Estresse', label: 'Meu humor fica instável e me irrito com facilidade' },
-      { value: 'Baixa Produtividade', label: 'Levo mais tempo para fazer tarefas que antes eram simples' },
-      { value: 'Todos os Anteriores', label: 'Tudo isso e mais um pouco. Sinto que não estou vivendo, apenas sobrevivendo' },
+      { value: 'Falta de Foco e Memória', label: 'Minha concentração e memória estão em queda livre' },
+      { value: 'Irritabilidade e Estresse', label: 'Estou com o pavio curto, me irrito com qualquer coisa' },
+      { value: 'Baixa Produtividade', label: 'Tarefas simples se tornaram montanhas para escalar' },
+      { value: 'Todos os Anteriores', label: 'Estou no modo sobrevivência, sentindo todos os impactos acima' },
     ],
   },
   {
     id: 'preBedHabit',
-    question: 'O que você faz na hora que antecede o sono?',
-    description: 'Seus hábitos noturnos podem ser o principal sabotador do seu descanso.',
+    question: 'Qual destes é o seu principal ritual antes de tentar dormir?',
+    description: 'Seus hábitos noturnos são os maiores aliados ou vilões do seu sono.',
     type: 'image-choice',
     options: [
       {
         value: 'Tela do Celular/TV',
-        label: 'Fico no celular ou assisto TV',
+        label: 'Luz azul na cara: rolando o feed ou maratonando séries',
         image: 'https://picsum.photos/400/300?random=6',
         'data-ai-hint': 'phone screen',
       },
       {
         value: 'Trabalho/Estudo',
-        label: 'Tento adiantar trabalho ou estudos',
+        label: 'Modo workaholic: tentando adiantar tarefas até o último minuto',
         image: 'https://picsum.photos/400/300?random=7',
         'data-ai-hint': 'late work',
       },
        {
         value: 'Comendo',
-        label: 'Faço um lanche ou como algo pesado',
+        label: 'Assalto à geladeira: um lanche pesado para "ajudar" a dormir',
         image: 'https://picsum.photos/400/300?random=9',
         'data-ai-hint': 'late snack',
       },
       {
         value: 'Relaxando sem telas',
-        label: 'Leio um livro ou medito',
+        label: 'Modo zen: leitura leve, meditação ou um chá relaxante',
         image: 'https://picsum.photos/400/300?random=8',
         'data-ai-hint': 'meditation peace',
       },
@@ -187,7 +187,6 @@ export function QuizForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setStage("loading");
     try {
-      // Save lead to Firestore before getting recommendations
       await saveLead(values.name, values.email);
 
       const quizResponses = Object.entries(answers)
@@ -273,8 +272,8 @@ export function QuizForm() {
                     <Clock className="w-4 h-4 mr-2" />
                     Diagnóstico do Sono
                 </Badge>
-              <CardTitle className="text-3xl font-headline">{question.question}</CardTitle>
-              {question.description && <CardDescription className="max-w-lg mx-auto mt-3 text-base">{question.description}</CardDescription>}
+              <CardTitle className="text-3xl lg:text-4xl font-headline">{question.question}</CardTitle>
+              {question.description && <CardDescription className="max-w-lg mx-auto mt-3 text-base lg:text-lg">{question.description}</CardDescription>}
             </div>
         </CardHeader>
         <CardContent className="p-8 pt-0">
@@ -300,7 +299,7 @@ export function QuizForm() {
                       className="rounded-t-lg object-cover aspect-[4/3] transition-transform duration-300 group-hover:scale-105"
                       data-ai-hint={option['data-ai-hint']}
                     />
-                    <p className="p-4 text-center font-medium text-base">{option.label}</p>
+                    <p className="p-4 text-center font-medium text-base lg:text-lg">{option.label}</p>
                   </CardContent>
                   {answers[question.id] === option.value && (
                     <div className="absolute top-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
@@ -330,11 +329,11 @@ export function QuizForm() {
                     <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-3">
                             {option.icon && <option.icon className="w-8 h-8 text-primary" />}
-                            <h3 className="font-semibold text-lg">{option.label}</h3>
+                            <h3 className="font-semibold text-lg lg:text-xl">{option.label}</h3>
                         </div>
                         {option.badge && <Badge variant="destructive" className="text-sm">{option.badge}</Badge>}
                     </div>
-                  <p className="text-base text-muted-foreground ml-11">{option.description}</p>
+                  <p className="text-base lg:text-lg text-muted-foreground ml-11">{option.description}</p>
                   <RadioGroupItem value={option.value} id={option.value} className="sr-only"/>
                    {answers[question.id] === option.value && (
                     <div className="absolute top-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
@@ -348,7 +347,7 @@ export function QuizForm() {
             <RadioGroup
               onValueChange={(value) => handleAnswerSelect(question.id, value)}
               value={answers[question.id]}
-              className="space-y-3"
+              className="space-y-4"
             >
               {question.options.map((option) => (
                 <Label
@@ -357,7 +356,7 @@ export function QuizForm() {
                   answers[question.id] === option.value ? "bg-primary/10 border-primary" : "")}
                 >
                   <RadioGroupItem value={option.value} id={option.value} />
-                  <span className="text-base">{option.label}</span>
+                  <span className="text-base lg:text-lg">{option.label}</span>
                 </Label>
               ))}
             </RadioGroup>
@@ -375,9 +374,9 @@ export function QuizForm() {
             </Button>
             <div className="flex flex-col items-center gap-4 text-center">
                 <div className="flex items-center -space-x-2">
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=4" alt="Avatar 1" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=5" alt="Avatar 2" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=6" alt="Avatar 3" width={40} height={40}/>
                 </div>
                 <div className="text-base text-muted-foreground">
                     <p>Junte-se a mais de <span className="font-bold text-foreground">10.000+</span> usuários</p>
