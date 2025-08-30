@@ -155,7 +155,7 @@ type AIResult = {
   scientificStudy: string;
 };
 
-const STEPS = [1, 2, 3, 4, 5];
+const STEPS = [1, 2, 3, 4];
 
 export function QuizForm() {
   const [stage, setStage] = useState<Stage>("quiz");
@@ -468,7 +468,7 @@ export function QuizForm() {
         <Card className="bg-card/70 backdrop-blur-sm">
           <CardHeader className="flex-row items-center gap-4">
             <BrainCircuit className="w-8 h-8 text-accent" />
-            <CardTitle className="m-0">Por Que Isso Importa: Uma Visão Científica</CardTitle>
+            <CardTitle className="m-0">Por Que Isso Importa: A Visão da Ciência</CardTitle>
           </CardHeader>
           <CardContent className="prose prose-invert prose-sm max-w-none text-card-foreground/90">
             <p>{aiResult?.scientificStudy}</p>
@@ -478,7 +478,7 @@ export function QuizForm() {
 
        <Card className="bg-card/70 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>Seus Hábitos de Sono em Resumo</CardTitle>
+          <CardTitle>Seus Hábitos de Sono: O Resumo</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {getHabitFeedback.map((item, index) => (
@@ -496,7 +496,7 @@ export function QuizForm() {
           <CardTitle>Prévia do Manual Sleep Savior</CardTitle>
           <CardDescription className="text-primary-foreground/80">
             Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
-          </CardDescription>
+          </dCardDescription>
         </CardHeader>
         <CardContent>
           <div className="p-4 bg-black/20 rounded-lg italic">
