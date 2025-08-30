@@ -1,20 +1,46 @@
+"use client";
+
 import { QuizForm } from '@/components/quiz-form';
 import { Moon, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+interface Star {
+  id: number;
+  width: string;
+  height: string;
+  top: string;
+  left: string;
+  animation: string;
+}
 
 export default function Home() {
+  const [stars, setStars] = useState<Star[]>([]);
+
+  useEffect(() => {
+    const newStars = [...Array(50)].map((_, i) => ({
+      id: i,
+      width: `${Math.random() * 3 + 1}px`,
+      height: `${Math.random() * 3 + 1}px`,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      animation: `twinkle ${Math.random() * 5 + 3}s linear infinite`,
+    }));
+    setStars(newStars);
+  }, []);
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background">
       <div className="absolute inset-0 z-0">
-        {[...Array(50)].map((_, i) => (
+        {stars.map((star) => (
           <div
-            key={i}
+            key={star.id}
             className="absolute bg-white/10 rounded-full"
             style={{
-              width: `${Math.random() * 3 + 1}px`,
-              height: `${Math.random() * 3 + 1}px`,
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              animation: `twinkle ${Math.random() * 5 + 3}s linear infinite`,
+              width: star.width,
+              height: star.height,
+              top: star.top,
+              left: star.left,
+              animation: star.animation,
             }}
           ></div>
         ))}
