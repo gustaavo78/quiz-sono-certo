@@ -43,7 +43,6 @@ import {
   ThumbsDown,
   Bed,
   Hourglass,
-  Cog,
   Cloud,
   User,
   Mail,
@@ -250,43 +249,43 @@ export function QuizForm() {
     
     return (
       <Card className="w-full bg-card/70 backdrop-blur-sm border-accent/20">
-        <CardHeader>
-           <div className="flex items-center justify-center space-x-2 mb-4">
+        <CardHeader className="p-8">
+           <div className="flex items-center justify-center space-x-2 mb-6">
               {STEPS.map((step, index) => (
                 <div key={step} className="flex items-center">
                   <div
                     className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center font-bold",
+                      "w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg",
                       index === currentQuestionIndex ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                     )}
                   >
                     {step}
                   </div>
                   {index < STEPS.length - 1 && (
-                     <div className="w-8 h-px bg-border"></div>
+                     <div className="w-12 h-px bg-border"></div>
                   )}
                 </div>
               ))}
             </div>
 
             <div className="text-center">
-                <Badge className="mb-4 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
+                <Badge className="mb-4 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 text-sm px-4 py-1">
                     <Clock className="w-4 h-4 mr-2" />
                     Diagnóstico do Sono
                 </Badge>
-              <CardTitle className="text-2xl font-headline">{question.question}</CardTitle>
-              {question.description && <CardDescription className="max-w-md mx-auto mt-2">{question.description}</CardDescription>}
+              <CardTitle className="text-3xl font-headline">{question.question}</CardTitle>
+              {question.description && <CardDescription className="max-w-lg mx-auto mt-3 text-base">{question.description}</CardDescription>}
             </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-8 pt-0">
           {question.type === "image-choice" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {question.options.map((option) => (
                 <Card
                   key={option.value}
                   onClick={() => handleAnswerSelect(question.id, option.value)}
                   className={cn(
-                    "cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1 relative",
+                    "cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2 relative group",
                     answers[question.id] === option.value
                       ? "border-primary ring-2 ring-primary"
                       : "border-border"
@@ -298,14 +297,14 @@ export function QuizForm() {
                       alt={option.label}
                       width={400}
                       height={300}
-                      className="rounded-t-lg object-cover aspect-[4/3]"
+                      className="rounded-t-lg object-cover aspect-[4/3] transition-transform duration-300 group-hover:scale-105"
                       data-ai-hint={option['data-ai-hint']}
                     />
-                    <p className="p-4 text-center font-medium">{option.label}</p>
+                    <p className="p-4 text-center font-medium text-base">{option.label}</p>
                   </CardContent>
                   {answers[question.id] === option.value && (
-                    <div className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
-                        <Check className="w-4 h-4" />
+                    <div className="absolute top-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
+                        <Check className="w-5 h-5" />
                     </div>
                   )}
                 </Card>
@@ -315,31 +314,31 @@ export function QuizForm() {
              <RadioGroup
               onValueChange={(value) => handleAnswerSelect(question.id, value)}
               value={answers[question.id]}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6"
             >
               {question.options.map((option) => (
                 <Label
                   key={option.value}
                   htmlFor={option.value}
                   className={cn(
-                    "cursor-pointer transition-all duration-300 rounded-lg border p-4 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1 flex flex-col items-start gap-4 relative",
+                    "cursor-pointer transition-all duration-300 rounded-lg border p-6 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1.5 flex flex-col items-start gap-4 relative",
                     answers[question.id] === option.value
-                      ? "border-primary ring-2 ring-primary"
-                      : "border-border"
+                      ? "border-primary ring-2 ring-primary bg-primary/5"
+                      : "border-border bg-background/50"
                   )}
                 >
                     <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-3">
-                            {option.icon && <option.icon className="w-6 h-6 text-primary" />}
-                            <h3 className="font-semibold">{option.label}</h3>
+                            {option.icon && <option.icon className="w-8 h-8 text-primary" />}
+                            <h3 className="font-semibold text-lg">{option.label}</h3>
                         </div>
-                        {option.badge && <Badge className="bg-red-500/20 text-red-400 border-red-500/30">{option.badge}</Badge>}
+                        {option.badge && <Badge variant="destructive" className="text-sm">{option.badge}</Badge>}
                     </div>
-                  <p className="text-sm text-muted-foreground ml-9">{option.description}</p>
+                  <p className="text-base text-muted-foreground ml-11">{option.description}</p>
                   <RadioGroupItem value={option.value} id={option.value} className="sr-only"/>
                    {answers[question.id] === option.value && (
-                    <div className="absolute top-2 right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
-                        <Check className="w-4 h-4" />
+                    <div className="absolute top-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
+                        <Check className="w-5 h-5" />
                     </div>
                   )}
                 </Label>
@@ -349,36 +348,38 @@ export function QuizForm() {
             <RadioGroup
               onValueChange={(value) => handleAnswerSelect(question.id, value)}
               value={answers[question.id]}
-              className="space-y-2"
+              className="space-y-3"
             >
               {question.options.map((option) => (
                 <Label
                   key={option.value}
-                  className="flex items-center space-x-3 p-4 rounded-md border border-border hover:bg-secondary cursor-pointer"
+                  className={cn("flex items-center space-x-4 p-5 rounded-lg border border-border hover:bg-secondary cursor-pointer transition-colors", 
+                  answers[question.id] === option.value ? "bg-primary/10 border-primary" : "")}
                 >
                   <RadioGroupItem value={option.value} id={option.value} />
-                  <span>{option.label}</span>
+                  <span className="text-base">{option.label}</span>
                 </Label>
               ))}
             </RadioGroup>
           )}
         </CardContent>
-        <CardFooter className="flex-col gap-8">
+        <CardFooter className="flex-col gap-8 p-8 pt-4">
             <Button 
                 onClick={handleNext} 
                 disabled={!answers[question.id]}
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto text-lg py-6 px-10"
+                size="lg"
             >
                 Continuar
-                <ArrowRight className="ml-2 w-4 h-4" />
+                <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <div className="flex flex-col items-center gap-4 text-center">
                 <div className="flex items-center -space-x-2">
-                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
-                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
-                    <Image className="w-10 h-10 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40} height={40}/>
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className="text-base text-muted-foreground">
                     <p>Junte-se a mais de <span className="font-bold text-foreground">10.000+</span> usuários</p>
                     <p>que transformaram suas noites de sono.</p>
                 </div>
@@ -390,14 +391,14 @@ export function QuizForm() {
 
   const renderForm = () => (
     <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20">
-      <CardHeader className="text-center">
-        <Sparkles className="mx-auto h-10 w-10 text-accent" />
-        <CardTitle className="text-3xl font-headline">Seu Diagnóstico Está Pronto</CardTitle>
-        <CardDescription>
+      <CardHeader className="text-center p-8">
+        <Sparkles className="mx-auto h-12 w-12 text-accent" />
+        <CardTitle className="text-4xl font-headline mt-4">Seu Diagnóstico Está Pronto</CardTitle>
+        <CardDescription className="text-lg mt-2">
           Você deu o primeiro passo. Insira seus dados para ver a análise completa e descobrir como reverter esse quadro.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-8 pt-0">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
@@ -405,11 +406,11 @@ export function QuizForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome</FormLabel>
+                  <FormLabel className="text-base">Nome</FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="Seu Nome" {...field} className="pl-10" />
+                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <Input placeholder="Seu Nome" {...field} className="pl-12 h-12 text-base" />
                     </div>
                   </FormControl>
                   <FormMessage />
@@ -421,18 +422,18 @@ export function QuizForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className="text-base">Email</FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="seu.email@exemplo.com" {...field} className="pl-10" />
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <Input placeholder="seu.email@exemplo.com" {...field} className="pl-12 h-12 text-base" />
                     </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button type="submit" size="lg" className="w-full text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
               Ver Meu Diagnóstico Agora
             </Button>
           </form>
@@ -442,10 +443,10 @@ export function QuizForm() {
   );
 
   const renderLoading = () => (
-    <div className="flex flex-col items-center justify-center gap-4 text-center p-8">
-      <Loader2 className="h-16 w-16 animate-spin text-accent" />
-      <h2 className="text-2xl font-headline">Analisando suas respostas...</h2>
-      <p className="text-muted-foreground">Nossa IA está cruzando seus dados com estudos científicos para criar seu plano de recuperação do sono.</p>
+    <div className="flex flex-col items-center justify-center gap-6 text-center p-8">
+      <Loader2 className="h-20 w-20 animate-spin text-accent" />
+      <h2 className="text-3xl font-headline">Analisando suas respostas...</h2>
+      <p className="text-lg text-muted-foreground max-w-md">Nossa IA está cruzando seus dados com estudos científicos para criar seu plano de recuperação do sono.</p>
     </div>
   );
   
@@ -453,69 +454,69 @@ export function QuizForm() {
     <div className="space-y-8">
       <Card className="text-center bg-transparent border-none shadow-none">
         <CardHeader>
-          <CardTitle className="text-4xl font-headline">
+          <CardTitle className="text-5xl font-headline">
             Seu Relatório de Sono Personalizado
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-xl mt-3 text-muted-foreground">
             Aqui estão suas percepções baseadas em IA para uma noite de sono melhor.
           </CardDescription>
         </CardHeader>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="bg-card/70 backdrop-blur-sm">
-          <CardHeader className="flex-row items-center gap-4">
-            <Lightbulb className="w-8 h-8 text-accent" />
-            <CardTitle className="m-0">Suas Recomendações</CardTitle>
+          <CardHeader className="flex-row items-center gap-4 p-6">
+            <Lightbulb className="w-10 h-10 text-accent" />
+            <CardTitle className="m-0 text-2xl">Suas Recomendações</CardTitle>
           </CardHeader>
-          <CardContent className="prose prose-invert prose-sm max-w-none text-card-foreground/90">
+          <CardContent className="prose prose-invert prose-base max-w-none text-card-foreground/90 p-6 pt-0">
             <p>{aiResult?.recommendations}</p>
           </CardContent>
         </Card>
 
         <Card className="bg-card/70 backdrop-blur-sm">
-          <CardHeader className="flex-row items-center gap-4">
-            <BrainCircuit className="w-8 h-8 text-accent" />
-            <CardTitle className="m-0">Por Que Isso Importa: A Visão da Ciência</CardTitle>
+          <CardHeader className="flex-row items-center gap-4 p-6">
+            <BrainCircuit className="w-10 h-10 text-accent" />
+            <CardTitle className="m-0 text-2xl">Por Que Isso Importa: A Visão da Ciência</CardTitle>
           </CardHeader>
-          <CardContent className="prose prose-invert prose-sm max-w-none text-card-foreground/90">
+          <CardContent className="prose prose-invert prose-base max-w-none text-card-foreground/90 p-6 pt-0">
             <p>{aiResult?.scientificStudy}</p>
           </CardContent>
         </Card>
       </div>
 
        <Card className="bg-card/70 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle>Seus Hábitos de Sono: O Resumo</CardTitle>
+        <CardHeader className="p-6">
+          <CardTitle className="text-2xl">Seus Hábitos de Sono: O Resumo</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 p-6 pt-0">
           {getHabitFeedback.map((item, index) => (
             <div key={index} className="flex items-start gap-4">
-              <item.icon className={cn("w-6 h-6 mt-1 shrink-0", item.isGood ? "text-green-400" : "text-red-400")} />
-              <p className="text-card-foreground/90">{item.text}</p>
+              <item.icon className={cn("w-8 h-8 mt-1 shrink-0", item.isGood ? "text-green-400" : "text-red-400")} />
+              <p className="text-lg text-card-foreground/90">{item.text}</p>
             </div>
           ))}
         </CardContent>
       </Card>
       
       <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
-        <CardHeader>
-          <FileText className="w-8 h-8 text-accent" />
-          <CardTitle>Prévia do Manual Sleep Savior</CardTitle>
-          <CardDescription className="text-primary-foreground/80">
+        <CardHeader className="p-8">
+          <FileText className="w-10 h-10 text-accent" />
+          <CardTitle className="text-3xl mt-4">Prévia do Manual Sleep Savior</CardTitle>
+          <CardDescription className="text-primary-foreground/80 mt-2 text-lg">
             Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="p-4 bg-black/20 rounded-lg italic">
+        <CardContent className="p-8 pt-0">
+          <div className="p-6 bg-black/20 rounded-lg italic text-lg">
             "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir, reduzindo a latência do sono e melhorando a duração do sono profundo..."
           </div>
         </CardContent>
-        <CardFooter className="flex-col sm:flex-row gap-4">
-            <Button className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
+        <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-0">
+            <Button size="lg" className="w-full sm:w-auto text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
                 Obtenha Seu Manual Completo
             </Button>
-            <Button variant="outline" onClick={restartQuiz} className="w-full sm:w-auto text-white border-white/50 hover:bg-white/10 hover:text-white">
+            <Button variant="outline" onClick={restartQuiz} size="lg" className="w-full sm:w-auto text-lg py-7 text-white border-white/50 hover:bg-white/10 hover:text-white">
                 Refazer o Quiz
             </Button>
         </CardFooter>
