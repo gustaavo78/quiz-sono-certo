@@ -56,87 +56,91 @@ import {
 
 const quizQuestions: QuizQuestion[] = [
   {
-    id: "mainProblem",
-    question: "Qual é o seu principal problema com o sono?",
-    description: "Esta informação nos ajudará a criar um perfil personalizado para resolver sua insônia.",
-    type: "radio-card",
+    id: 'sleepPattern',
+    question: 'Sua noite parece mais uma batalha do que um descanso?',
+    description: 'Selecione o desafio que mais destrói seu sono. Isso nos ajuda a identificar a raiz do problema.',
+    type: 'radio-card',
     options: [
       {
-        value: "Dificuldade para Adormecer",
-        label: "Dificuldade para Adormecer",
-        description: "Levo mais de 30 minutos para conseguir pegar no sono",
-        icon: Bed,
+        value: 'Mente Inquieta',
+        label: 'Mente Inquieta',
+        description: 'Meu cérebro não desliga. Fico repassando o dia e as preocupações.',
+        icon: BrainCircuit,
       },
       {
-        value: "Despertares Noturnos",
-        label: "Despertares Noturnos",
-        description: "Acordo várias vezes durante a noite e tenho dificuldade para voltar a dormir",
+        value: 'Despertares Constantes',
+        label: 'Despertares Constantes',
+        description: 'Acordo no meio da noite e o sono simplesmente desaparece.',
         icon: Hourglass,
-        badge: "Mais Comum",
+        badge: 'Sinal de Alerta',
       },
       {
-        value: "Despertar Precoce",
-        label: "Despertar Precoce",
-        description: "Acordo muito cedo e não consigo voltar a dormir",
-        icon: Cog,
-      },
-      {
-        value: "Sono Não Reparador",
-        label: "Sono Não Reparador",
-        description: "Durmo, mas acordo cansado como se não tivesse descansado",
+        value: 'Cansaço ao Acordar',
+        label: 'Cansaço ao Acordar',
+        description: 'Não importa quanto eu durma, sempre acordo sem energia.',
         icon: Cloud,
       },
+      {
+        value: 'Dificuldade para Começar',
+        label: 'Dificuldade para Começar',
+        description: 'Levo uma eternidade para conseguir adormecer, mesmo exausto.',
+        icon: Bed,
+      },
     ],
   },
   {
-    id: "fallAsleepTime",
-    question: "Em média, quanto tempo você leva para adormecer?",
-    type: "radio",
+    id: 'sleepQualityPerception',
+    question: 'Você sente que seu sono realmente recupera suas energias?',
+    description: 'A percepção de qualidade é um indicador chave de problemas ocultos.',
+    type: 'radio',
     options: [
-      { value: "< 15 minutos", label: "Menos de 15 minutos" },
-      { value: "15-30 minutos", label: "15-30 minutos" },
-      { value: "30-60 minutos", label: "30-60 minutos" },
-      { value: "> 60 minutos", label: "Mais de 60 minutos" },
+      { value: 'Sim, acordo renovado', label: 'Sim, acordo renovado e pronto para o dia' },
+      { value: 'Às vezes', label: 'Às vezes, mas poderia ser melhor' },
+      { value: 'Raramente', label: 'Raramente, sinto que mal dormi' },
+      { value: 'Nunca', label: 'Nunca. Acordo mais cansado do que quando deitei' },
     ],
   },
   {
-    id: "nightAwakenings",
-    question: "Quantas vezes você acorda durante a noite?",
-    type: "radio",
+    id: 'dailyImpact',
+    question: 'Como a falta de sono está impactando seu dia a dia?',
+    description: 'Seja honesto. O prejuízo pode ser maior do que você imagina.',
+    type: 'radio',
     options: [
-      { value: "0-1 vezes", label: "0-1 vezes" },
-      { value: "2-3 vezes", label: "2-3 vezes" },
-      { value: "Mais de 3 vezes", label: "Mais de 3 vezes" },
+      { value: 'Falta de Foco e Memória', label: 'Sinto dificuldade de me concentrar e lembrar das coisas' },
+      { value: 'Irritabilidade e Estresse', label: 'Meu humor fica instável e me irrito com facilidade' },
+      { value: 'Baixa Produtividade', label: 'Levo mais tempo para fazer tarefas que antes eram simples' },
+      { value: 'Todos os Anteriores', label: 'Tudo isso e mais um pouco. Sinto que não estou vivendo, apenas sobrevivendo' },
     ],
   },
   {
-    id: "preBedActivity",
-    question: "Qual é a sua principal atividade na hora antes de dormir?",
-    type: "image-choice",
+    id: 'preBedHabit',
+    question: 'O que você faz na hora que antecede o sono?',
+    description: 'Seus hábitos noturnos podem ser o principal sabotador do seu descanso.',
+    type: 'image-choice',
     options: [
       {
-        value: "Lendo um livro",
-        label: "Lendo um Livro",
-        image: "https://picsum.photos/400/300?random=5",
-        "data-ai-hint": "reading book",
+        value: 'Tela do Celular/TV',
+        label: 'Fico no celular ou assisto TV',
+        image: 'https://picsum.photos/400/300?random=6',
+        'data-ai-hint': 'phone screen',
       },
       {
-        value: "Usando eletrônicos",
-        label: "Usando Eletrônicos",
-        image: "https://picsum.photos/400/300?random=6",
-        "data-ai-hint": "phone screen",
+        value: 'Trabalho/Estudo',
+        label: 'Tento adiantar trabalho ou estudos',
+        image: 'https://picsum.photos/400/300?random=7',
+        'data-ai-hint': 'late work',
+      },
+       {
+        value: 'Comendo',
+        label: 'Faço um lanche ou como algo pesado',
+        image: 'https://picsum.photos/400/300?random=9',
+        'data-ai-hint': 'late snack',
       },
       {
-        value: "Trabalhando ou estudando",
-        label: "Trabalhando ou Estudando",
-        image: "https://picsum.photos/400/300?random=7",
-        "data-ai-hint": "late work",
-      },
-      {
-        value: "Relaxando (meditação, etc.)",
-        label: "Atividades Relaxantes",
-        image: "https://picsum.photos/400/300?random=8",
-        "data-ai-hint": "meditation peace",
+        value: 'Relaxando sem telas',
+        label: 'Leio um livro ou medito',
+        image: 'https://picsum.photos/400/300?random=8',
+        'data-ai-hint': 'meditation peace',
       },
     ],
   },
@@ -221,21 +225,25 @@ export function QuizForm() {
   
   const getHabitFeedback = useMemo(() => {
     const feedback = [];
-    if(answers.mainProblem && ['Despertar Precoce', 'Sono Não Reparador'].includes(answers.mainProblem as string)) {
-       feedback.push({ icon: ThumbsDown, text: "Problemas como despertar precoce ou sono não reparador indicam uma qualidade de sono deficiente.", isGood: false });
+    if(answers.sleepPattern && ['Despertares Constantes', 'Cansaço ao Acordar'].includes(answers.sleepPattern as string)) {
+       feedback.push({ icon: ThumbsDown, text: "Despertar constantemente ou acordar cansado são sinais claros de que seu sono não está sendo reparador.", isGood: false });
     }
-    if(answers.fallAsleepTime && ['30-60 minutos', '> 60 minutos'].includes(answers.fallAsleepTime as string)) {
-      feedback.push({ icon: ThumbsDown, text: "Levar muito tempo para adormecer pode indicar problemas como estresse ou má higiene do sono.", isGood: false });
-    } else if (answers.fallAsleepTime) {
-      feedback.push({ icon: ThumbsUp, text: "Adormecer rapidamente é um ótimo sinal de um ciclo de sono saudável.", isGood: true });
+    if(answers.sleepQualityPerception && ['Raramente', 'Nunca'].includes(answers.sleepQualityPerception as string)) {
+      feedback.push({ icon: ThumbsDown, text: "A percepção de que seu sono não recupera suas energias é um forte alerta para a saúde.", isGood: false });
+    } else if (answers.sleepQualityPerception === 'Sim, acordo renovado') {
+      feedback.push({ icon: ThumbsUp, text: "Sentir-se renovado ao acordar é excelente. Vamos manter isso!", isGood: true });
     }
-    if(answers.preBedActivity && ['Usando eletrônicos', 'Trabalhando ou estudando'].includes(answers.preBedActivity as string)) {
-      feedback.push({ icon: ThumbsDown, text: "A luz azul das telas e o estresse relacionado ao trabalho podem atrapalhar sua capacidade de adormecer.", isGood: false });
-    } else if (answers.preBedActivity) {
-      feedback.push({ icon: ThumbsUp, text: "Relaxar antes de dormir é um excelente hábito para um sono melhor.", isGood: true });
+    if(answers.preBedHabit && ['Tela do Celular/TV', 'Trabalho/Estudo', 'Comendo'].includes(answers.preBedHabit as string)) {
+      feedback.push({ icon: ThumbsDown, text: "Atividades estimulantes ou comer antes de dormir são grandes inimigos de uma boa noite de sono.", isGood: false });
+    } else if (answers.preBedHabit === 'Relaxando sem telas') {
+      feedback.push({ icon: ThumbsUp, text: "Relaxar sem o uso de telas é um dos melhores hábitos que você pode ter para seu sono.", isGood: true });
+    }
+     if(answers.dailyImpact && ['Todos os Anteriores'].includes(answers.dailyImpact as string)) {
+      feedback.push({ icon: ThumbsDown, text: "Sentir todos os impactos negativos da falta de sono é um sinal grave de que seu corpo e mente estão no limite.", isGood: false });
     }
     return feedback;
   }, [answers]);
+
 
   const renderQuiz = () => {
     const question = quizQuestions[currentQuestionIndex];
@@ -264,7 +272,7 @@ export function QuizForm() {
             <div className="text-center">
                 <Badge className="mb-4 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
                     <Clock className="w-4 h-4 mr-2" />
-                    Padrão de Sono
+                    Diagnóstico do Sono
                 </Badge>
               <CardTitle className="text-2xl font-headline">{question.question}</CardTitle>
               {question.description && <CardDescription className="max-w-md mx-auto mt-2">{question.description}</CardDescription>}
@@ -325,7 +333,7 @@ export function QuizForm() {
                             {option.icon && <option.icon className="w-6 h-6 text-primary" />}
                             <h3 className="font-semibold">{option.label}</h3>
                         </div>
-                        {option.badge && <Badge className="bg-yellow-400/20 text-yellow-500 border-yellow-400/30">{option.badge}</Badge>}
+                        {option.badge && <Badge className="bg-red-500/20 text-red-400 border-red-500/30">{option.badge}</Badge>}
                     </div>
                   <p className="text-sm text-muted-foreground ml-9">{option.description}</p>
                   <RadioGroupItem value={option.value} id={option.value} className="sr-only"/>
@@ -384,9 +392,9 @@ export function QuizForm() {
     <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20">
       <CardHeader className="text-center">
         <Sparkles className="mx-auto h-10 w-10 text-accent" />
-        <CardTitle className="text-3xl font-headline">Quase lá!</CardTitle>
+        <CardTitle className="text-3xl font-headline">Seu Diagnóstico Está Pronto</CardTitle>
         <CardDescription>
-          Insira seus dados para desbloquear seu relatório de sono personalizado e uma prévia gratuita do manual Sleep Savior.
+          Você deu o primeiro passo. Insira seus dados para ver a análise completa e descobrir como reverter esse quadro.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -425,7 +433,7 @@ export function QuizForm() {
               )}
             />
             <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-              Obter Meus Resultados
+              Ver Meu Diagnóstico Agora
             </Button>
           </form>
         </Form>
@@ -436,8 +444,8 @@ export function QuizForm() {
   const renderLoading = () => (
     <div className="flex flex-col items-center justify-center gap-4 text-center p-8">
       <Loader2 className="h-16 w-16 animate-spin text-accent" />
-      <h2 className="text-2xl font-headline">Analisando seu perfil de sono...</h2>
-      <p className="text-muted-foreground">Nossa IA está elaborando suas recomendações personalizadas.</p>
+      <h2 className="text-2xl font-headline">Analisando suas respostas...</h2>
+      <p className="text-muted-foreground">Nossa IA está cruzando seus dados com estudos científicos para criar seu plano de recuperação do sono.</p>
     </div>
   );
   
