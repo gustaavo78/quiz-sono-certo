@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 import type { QuizQuestion, Answers } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -39,8 +40,6 @@ import {
   BrainCircuit,
   Lightbulb,
   FileText,
-  ThumbsUp,
-  ThumbsDown,
   Bed,
   Hourglass,
   Cloud,
@@ -50,11 +49,7 @@ import {
   Check,
   Star,
   Clock,
-  ArrowRight,
-  ShieldOff,
-  HeartPulse,
-  TrendingDown,
-  Frown,
+  ArrowRight
 } from "lucide-react";
 
 const quizQuestions: QuizQuestion[] = [
@@ -147,20 +142,15 @@ const formSchema = z.object({
   email: z.string().email({ message: "Por favor, insira um endereço de e-mail válido." }),
 });
 
-type Stage = "quiz" | "form" | "loading" | "results";
-
-type AIResult = {
-  recommendations: string;
-  scientificStudy: string;
-};
+type Stage = "quiz" | "form";
 
 const STEPS = [1, 2, 3, 4];
 
 export function QuizForm() {
+  const router = useRouter();
   const [stage, setStage] = useState<Stage>("quiz");
   const [answers, setAnswers] = useState<Answers>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [aiResult, setAiResult] = useState<AIResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -196,8 +186,15 @@ export function QuizForm() {
       const result = await getPersonalizedSleepRecommendations({
         quizResponses,
       });
-      setAiResult(result);
-      setStage("results");
+      
+      const queryParams = new URLSearchParams({
+        recommendations: result.recommendations,
+        scientificStudy: result.scientificStudy,
+        ...answers,
+      });
+
+      router.push(`/results?${queryParams.toString()}`);
+
     } catch (error) {
       console.error("Falha no processamento da IA ou ao salvar o lead:", error);
       toast({
@@ -206,41 +203,9 @@ export function QuizForm() {
         description:
           "Falha ao processar sua solicitação. Por favor, tente novamente mais tarde.",
       });
-      setStage("form");
-    } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
-
-  const restartQuiz = () => {
-    setStage("quiz");
-    setAnswers({});
-    setCurrentQuestionIndex(0);
-    setAiResult(null);
-    form.reset();
-  };
-  
-  const getHabitFeedback = useMemo(() => {
-    const feedback = [];
-    if(answers.sleepPattern && ['Despertares Constantes', 'Cansaço ao Acordar'].includes(answers.sleepPattern as string)) {
-       feedback.push({ icon: ThumbsDown, text: "Despertar constantemente ou acordar cansado são sinais claros de que seu sono não está sendo reparador.", isGood: false });
-    }
-    if(answers.sleepQualityPerception && ['Raramente', 'Nunca'].includes(answers.sleepQualityPerception as string)) {
-      feedback.push({ icon: ThumbsDown, text: "A percepção de que seu sono não recupera suas energias é um forte alerta para a saúde.", isGood: false });
-    } else if (answers.sleepQualityPerception === 'Sim, acordo renovado') {
-      feedback.push({ icon: ThumbsUp, text: "Sentir-se renovado ao acordar é excelente. Vamos manter isso!", isGood: true });
-    }
-    if(answers.preBedHabit && ['Tela do Celular/TV', 'Trabalho/Estudo', 'Comendo'].includes(answers.preBedHabit as string)) {
-      feedback.push({ icon: ThumbsDown, text: "Atividades estimulantes ou comer antes de dormir são grandes inimigos de uma boa noite de sono.", isGood: false });
-    } else if (answers.preBedHabit === 'Relaxando sem telas') {
-      feedback.push({ icon: ThumbsUp, text: "Relaxar sem o uso de telas é um dos melhores hábitos que você pode ter para seu sono.", isGood: true });
-    }
-     if(answers.dailyImpact && ['Todos os Anteriores'].includes(answers.dailyImpact as string)) {
-      feedback.push({ icon: ThumbsDown, text: "Sentir todos os impactos negativos da falta de sono é um sinal grave de que seu corpo e mente estão no limite.", isGood: false });
-    }
-    return feedback;
-  }, [answers]);
-
 
   const renderQuiz = () => {
     const question = quizQuestions[currentQuestionIndex];
@@ -436,123 +401,6 @@ export function QuizForm() {
     </Card>
   );
 
-  const renderLoading = () => (
-    <div className="flex flex-col items-center justify-center gap-6 text-center p-8">
-      <Loader2 className="h-20 w-20 animate-spin text-accent" />
-      <h2 className="text-3xl font-headline">Analisando suas respostas...</h2>
-    </div>
-  );
-  
-  const renderResults = () => (
-    <div className="space-y-8">
-      <Card className="text-center bg-transparent border-none shadow-none">
-        <CardHeader>
-          <CardTitle className="text-5xl font-headline">
-            Seu Relatório de Sono Personalizado
-          </CardTitle>
-          <CardDescription className="text-xl mt-3 text-muted-foreground">
-            Aqui estão suas percepções baseadas em IA para uma noite de sono melhor.
-          </CardDescription>
-        </CardHeader>
-      </Card>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="bg-card/70 backdrop-blur-sm">
-          <CardHeader className="flex-row items-center gap-4 p-6">
-            <Lightbulb className="w-10 h-10 text-accent" />
-            <CardTitle className="m-0 text-2xl">Suas Recomendações</CardTitle>
-          </CardHeader>
-          <CardContent className="prose prose-invert prose-base max-w-none text-card-foreground/90 p-6 pt-0">
-            <p>{aiResult?.recommendations}</p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card/70 backdrop-blur-sm">
-          <CardHeader className="flex-row items-center gap-4 p-6">
-            <BrainCircuit className="w-10 h-10 text-accent" />
-            <CardTitle className="m-0 text-2xl">Por Que Isso Importa: A Visão da Ciência</CardTitle>
-          </CardHeader>
-          <CardContent className="prose prose-invert prose-base max-w-none text-card-foreground/90 p-6 pt-0">
-            <p>{aiResult?.scientificStudy}</p>
-          </CardContent>
-        </Card>
-      </div>
-
-       <Card className="bg-card/70 backdrop-blur-sm">
-        <CardHeader className="p-6">
-          <CardTitle className="text-2xl">Os Malefícios Reais da Privação de Sono</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 p-6 pt-0">
-          <div className="flex items-start gap-4">
-            <Frown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
-            <div>
-              <h4 className="font-semibold text-lg">Declínio Cognitivo</h4>
-              <p className="text-card-foreground/80">Dificuldade de concentração, problemas de memória e tomada de decisão prejudicada.</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <TrendingDown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
-            <div>
-              <h4 className="font-semibold text-lg">Saúde Mental em Risco</h4>
-              <p className="text-card-foreground/80">Aumento significativo do risco de ansiedade, depressão e instabilidade emocional.</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <ShieldOff className="w-8 h-8 text-red-400 mt-1 shrink-0" />
-            <div>
-              <h4 className="font-semibold text-lg">Sistema Imunológico Fraco</h4>
-              <p className="text-card-foreground/80">Maior vulnerabilidade a infecções, resfriados e outras doenças.</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-4">
-            <HeartPulse className="w-8 h-8 text-red-400 mt-1 shrink-0" />
-            <div>
-              <h4 className="font-semibold text-lg">Problemas de Saúde Graves</h4>
-              <p className="text-card-foreground/80">Aumento do risco de doenças cardíacas, diabetes tipo 2 e obesidade.</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-       <Card className="bg-card/70 backdrop-blur-sm">
-        <CardHeader className="p-6">
-          <CardTitle className="text-2xl">Seus Hábitos de Sono: O Resumo</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 p-6 pt-0">
-          {getHabitFeedback.map((item, index) => (
-            <div key={index} className="flex items-start gap-4">
-              <item.icon className={cn("w-8 h-8 mt-1 shrink-0", item.isGood ? "text-green-400" : "text-red-400")} />
-              <p className="text-lg text-card-foreground/90">{item.text}</p>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-      
-      <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
-        <CardHeader className="p-8">
-          <FileText className="w-10 h-10 text-accent" />
-          <CardTitle className="text-3xl mt-4">Prévia do Manual Sleep Savior</CardTitle>
-          <CardDescription className="text-primary-foreground/80 mt-2 text-lg">
-            Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="p-8 pt-0">
-          <div className="p-6 bg-black/20 rounded-lg italic text-lg">
-            "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir, reduzindo a latência do sono e melhorando a duração do sono profundo..."
-          </div>
-        </CardContent>
-        <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-0">
-            <Button size="lg" className="w-full sm:w-auto text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
-                Obtenha Seu Manual Completo
-            </Button>
-            <Button variant="outline" onClick={restartQuiz} size="lg" className="w-full sm:w-auto text-lg py-7 text-white border-white/50 hover:bg-white/10 hover:text-white">
-                Refazer o Quiz
-            </Button>
-        </CardFooter>
-      </Card>
-    </div>
-  );
-
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -564,11 +412,7 @@ export function QuizForm() {
       >
         {stage === 'quiz' && renderQuiz()}
         {stage === 'form' && renderForm()}
-        {stage === 'loading' && renderLoading()}
-        {stage === 'results' && renderResults()}
       </motion.div>
     </AnimatePresence>
   );
 }
-
-    
