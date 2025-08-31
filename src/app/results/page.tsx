@@ -116,6 +116,20 @@ function ResultsContent() {
                 </CardHeader>
               </Card>
 
+              <Card className="bg-card/70 backdrop-blur-sm">
+                <CardHeader className="p-6">
+                  <CardTitle className="text-2xl">Seus Hábitos de Sono: O Resumo</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 p-6 pt-0">
+                  {getHabitFeedback.map((item, index) => (
+                    <div key={index} className="flex items-start gap-4">
+                      <item.icon className={cn("w-8 h-8 mt-1 shrink-0", item.isGood ? "text-green-400" : "text-red-400")} />
+                      <p className="text-lg text-card-foreground/90">{item.text}</p>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <Card className="bg-card/70 backdrop-blur-sm">
                   <CardHeader className="flex-row items-center gap-4 p-6">
@@ -130,7 +144,7 @@ function ResultsContent() {
                 <Card className="bg-card/70 backdrop-blur-sm">
                   <CardHeader className="flex-row items-center gap-4 p-6">
                     <BrainCircuit className="w-10 h-10 text-accent" />
-                    <CardTitle className="m-0 text-2xl">Por Que Isso Importa: A Visão da Ciência</CardTitle>
+                    <CardTitle className="m-0 text-2xl">Visão da Ciência</CardTitle>
                   </CardHeader>
                   <CardContent className="prose prose-invert prose-base max-w-none text-card-foreground/90 p-6 pt-0">
                     <p>{scientificStudy}</p>
@@ -147,47 +161,33 @@ function ResultsContent() {
                     <Frown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg">Declínio Cognitivo</h4>
-                      <p className="text-card-foreground/80">Dificuldade de concentração, problemas de memória e tomada de decisão prejudicada.</p>
+                      <p className="text-card-foreground/80">Dificuldade de concentração e memória.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <TrendingDown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg">Saúde Mental em Risco</h4>
-                      <p className="text-card-foreground/80">Aumento significativo do risco de ansiedade, depressão e instabilidade emocional.</p>
+                      <p className="text-card-foreground/80">Risco de ansiedade e depressão.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <ShieldOff className="w-8 h-8 text-red-400 mt-1 shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg">Sistema Imunológico Fraco</h4>
-                      <p className="text-card-foreground/80">Maior vulnerabilidade a infecções, resfriados e outras doenças.</p>
+                      <p className="text-card-foreground/80">Maior vulnerabilidade a infecções.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <HeartPulse className="w-8 h-8 text-red-400 mt-1 shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg">Problemas de Saúde Graves</h4>
-                      <p className="text-card-foreground/80">Aumento do risco de doenças cardíacas, diabetes tipo 2 e obesidade.</p>
+                      <p className="text-card-foreground/80">Risco de doenças cardíacas e diabetes.</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-               <Card className="bg-card/70 backdrop-blur-sm">
-                <CardHeader className="p-6">
-                  <CardTitle className="text-2xl">Seus Hábitos de Sono: O Resumo</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 p-6 pt-0">
-                  {getHabitFeedback.map((item, index) => (
-                    <div key={index} className="flex items-start gap-4">
-                      <item.icon className={cn("w-8 h-8 mt-1 shrink-0", item.isGood ? "text-green-400" : "text-red-400")} />
-                      <p className="text-lg text-card-foreground/90">{item.text}</p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-              
               <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
                 <CardHeader className="p-8">
                   <FileText className="w-10 h-10 text-accent" />
@@ -198,7 +198,7 @@ function ResultsContent() {
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
                   <div className="p-6 bg-black/20 rounded-lg italic text-lg">
-                    "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir, reduzindo a latência do sono e melhorando a duração do sono profundo..."
+                    "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir..."
                   </div>
                 </CardContent>
                 <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-0">
