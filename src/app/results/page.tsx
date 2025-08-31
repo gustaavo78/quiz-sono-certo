@@ -189,21 +189,21 @@ function ResultsContent() {
               </Card>
 
               <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
-                <CardHeader className="p-8">
+                <CardHeader className="p-8 pb-4">
                   <FileText className="w-10 h-10 text-accent" />
-                  <CardTitle className="text-3xl mt-4">Prévia do Manual Sleep Savior</CardTitle>
-                  <CardDescription className="text-primary-foreground/80 mt-2 text-lg">
-                    Seus resultados são apenas o começo. Nosso manual completo fornece um guia abrangente para dominar seu sono.
-                  </CardDescription>
+                  <CardTitle className="text-3xl mt-4">Sua Jornada para um Sono Perfeito Começa Agora</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
+                  <p className="text-lg text-primary-foreground/90 mb-6">
+                    Por ter completado o quiz, você ganhou um desconto exclusivo no Manual Sleep Savior, seu guia completo para noites revitalizantes e dias cheios de energia.
+                  </p>
                   <div className="p-6 bg-black/20 rounded-lg italic text-lg">
                     "Capítulo 3: O Ritual de Relaxamento. Descubra como uma rotina noturna estruturada pode sinalizar ao seu cérebro que é hora de dormir..."
                   </div>
                 </CardContent>
-                <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-0">
+                <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-2">
                     <Button size="lg" className="w-full sm:w-auto text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
-                        Obtenha Seu Manual Completo
+                        Garantir Desconto para Minha Saúde
                     </Button>
                     <Button variant="outline" onClick={restartQuiz} size="lg" className="w-full sm:w-auto text-lg py-7 text-white border-white/50 hover:bg-white/10 hover:text-white">
                         Refazer o Quiz
