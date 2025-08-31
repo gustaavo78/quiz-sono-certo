@@ -51,6 +51,10 @@ import {
   Star,
   Clock,
   ArrowRight,
+  ShieldOff,
+  HeartPulse,
+  TrendingDown,
+  Frown,
 } from "lucide-react";
 
 const quizQuestions: QuizQuestion[] = [
@@ -374,9 +378,9 @@ export function QuizForm() {
             </Button>
             <div className="flex flex-col items-center gap-4 text-center">
                 <div className="flex items-center -space-x-2">
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=4" alt="Avatar 1" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=5" alt="Avatar 2" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=6" alt="Avatar 3" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
+                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40-2} height={40}/>
                 </div>
                 <div className="text-base text-muted-foreground">
                     <p>Junte-se a mais de <span className="font-bold text-foreground">10.000+</span> usuários</p>
@@ -483,6 +487,42 @@ export function QuizForm() {
           </CardContent>
         </Card>
       </div>
+
+       <Card className="bg-card/70 backdrop-blur-sm">
+        <CardHeader className="p-6">
+          <CardTitle className="text-2xl">Os Malefícios Reais da Privação de Sono</CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 p-6 pt-0">
+          <div className="flex items-start gap-4">
+            <Frown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
+            <div>
+              <h4 className="font-semibold text-lg">Declínio Cognitivo</h4>
+              <p className="text-card-foreground/80">Dificuldade de concentração, problemas de memória e tomada de decisão prejudicada.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <TrendingDown className="w-8 h-8 text-red-400 mt-1 shrink-0" />
+            <div>
+              <h4 className="font-semibold text-lg">Saúde Mental em Risco</h4>
+              <p className="text-card-foreground/80">Aumento significativo do risco de ansiedade, depressão e instabilidade emocional.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <ShieldOff className="w-8 h-8 text-red-400 mt-1 shrink-0" />
+            <div>
+              <h4 className="font-semibold text-lg">Sistema Imunológico Fraco</h4>
+              <p className="text-card-foreground/80">Maior vulnerabilidade a infecções, resfriados e outras doenças.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <HeartPulse className="w-8 h-8 text-red-400 mt-1 shrink-0" />
+            <div>
+              <h4 className="font-semibold text-lg">Problemas de Saúde Graves</h4>
+              <p className="text-card-foreground/80">Aumento do risco de doenças cardíacas, diabetes tipo 2 e obesidade.</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
        <Card className="bg-card/70 backdrop-blur-sm">
         <CardHeader className="p-6">
