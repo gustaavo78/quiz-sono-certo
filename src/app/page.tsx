@@ -70,7 +70,7 @@ export default function Home() {
         
         <div className="w-full max-w-4xl mx-auto mt-12">
             <div className="bg-card/50 backdrop-blur-sm border border-border rounded-lg p-8">
-                <h3 className="text-2xl font-bold text-center mb-8 text-foreground">O que nossas usuárias dizem sobre o sono e a beleza</h3>
+                <h3 className="text-2xl font-bold text-center mb-8 text-foreground">O que nossos usuários dizem sobre o sono e a beleza</h3>
                 <Carousel
                   opts={{
                     align: "start",
@@ -156,15 +156,15 @@ export default function Home() {
                         <Card className="bg-card/70">
                           <CardContent className="flex flex-col items-center text-center p-6">
                             <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                              <AvatarImage src="https://i.imgur.com/obqQfTD.jpg" data-ai-hint="smiling woman" />
-                              <AvatarFallback>BM</AvatarFallback>
+                              <AvatarImage src="https://i.imgur.com/obqQfTD.jpg" data-ai-hint="smiling man" />
+                              <AvatarFallback>LG</AvatarFallback>
                             </Avatar>
-                            <h4 className="font-bold text-lg">Beatriz M.</h4>
-                            <p className="text-sm text-muted-foreground mb-3">Porto Alegre, RS</p>
+                            <h4 className="font-bold text-lg">Lucas G.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">São Paulo, SP</p>
                              <div className="flex justify-center items-center mb-3">
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
                             </div>
-                            <p className="text-muted-foreground italic text-sm">"Achava que olheiras e pele flácida eram parte da idade, mas estava enganada. Mudar meus hábitos de sono fez meu rosto 'desinchar' e ganhar firmeza. Recebo elogios sobre como pareço descansada e radiante."</p>
+                            <p className="text-muted-foreground italic text-sm">"Achava que olheiras e pele flácida eram parte da idade, mas estava enganado. Mudar meus hábitos de sono fez meu rosto 'desinchar' e ganhar firmeza. Recebo elogios sobre como pareço descansado e radiante."</p>
                           </CardContent>
                         </Card>
                       </div>
