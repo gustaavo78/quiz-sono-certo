@@ -161,6 +161,7 @@ export function QuizForm() {
   const [answers, setAnswers] = useState<Answers>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [aiResult, setAiResult] = useState<AIResult | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -181,7 +182,7 @@ export function QuizForm() {
   };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    setStage("loading");
+    setIsLoading(true);
     try {
       await saveLead(values.name, values.email);
 
@@ -206,6 +207,8 @@ export function QuizForm() {
           "Falha ao processar sua solicitação. Por favor, tente novamente mais tarde.",
       });
       setStage("form");
+    } finally {
+        setIsLoading(false);
     }
   };
 
@@ -377,7 +380,7 @@ export function QuizForm() {
     <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20">
       <CardHeader className="text-center p-8">
         <Sparkles className="mx-auto h-12 w-12 text-accent" />
-        <CardTitle className="text-4xl font-headline mt-4">Seu Diagnóstico Está Pronto</CardTitle>
+        <CardTitle className="text-4xl font-headline mt-4">Seu Diagnóstico Está Quase Pronto</CardTitle>
         <CardDescription className="text-lg mt-2">
           Você deu o primeiro passo. Insira seus dados para ver a análise completa e descobrir como reverter esse quadro.
         </CardDescription>
@@ -417,8 +420,15 @@ export function QuizForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" size="lg" className="w-full text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
-              Ver Meu Diagnóstico Agora
+            <Button type="submit" size="lg" className="w-full text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Analisando...
+                </>
+              ) : (
+                "Ver Meu Diagnóstico Agora"
+              )}
             </Button>
           </form>
         </Form>
@@ -430,7 +440,6 @@ export function QuizForm() {
     <div className="flex flex-col items-center justify-center gap-6 text-center p-8">
       <Loader2 className="h-20 w-20 animate-spin text-accent" />
       <h2 className="text-3xl font-headline">Analisando suas respostas...</h2>
-      <p className="text-lg text-muted-foreground max-w-md">Nossa IA está cruzando seus dados com estudos científicos para criar seu plano de recuperação do sono.</p>
     </div>
   );
   
@@ -561,3 +570,5 @@ export function QuizForm() {
     </AnimatePresence>
   );
 }
+
+    
