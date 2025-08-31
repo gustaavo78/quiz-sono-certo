@@ -119,31 +119,23 @@ const quizQuestions: QuizQuestion[] = [
     id: 'preBedHabit',
     question: 'Qual destes é o seu principal ritual antes de tentar dormir?',
     description: 'Seus hábitos noturnos são os maiores aliados ou vilões do seu sono.',
-    type: 'image-choice',
+    type: 'radio',
     options: [
       {
         value: 'Tela do Celular/TV',
         label: 'Luz azul na cara: rolando o feed ou maratonando séries',
-        image: 'https://picsum.photos/400/300?random=10',
-        'data-ai-hint': 'phone screen',
       },
       {
         value: 'Trabalho/Estudo',
         label: 'Modo workaholic: tentando adiantar tarefas até o último minuto',
-        image: 'https://picsum.photos/400/300?random=11',
-        'data-ai-hint': 'late work',
       },
        {
         value: 'Comendo',
         label: 'Assalto à geladeira: um lanche pesado para "ajudar" a dormir',
-        image: 'https://picsum.photos/400/300?random=12',
-        'data-ai-hint': 'late snack',
       },
       {
         value: 'Relaxando sem telas',
         label: 'Modo zen: leitura leve, meditação ou um chá relaxante',
-        image: 'https://picsum.photos/400/300?random=13',
-        'data-ai-hint': 'meditation peace',
       },
     ],
   },

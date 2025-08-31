@@ -21,5 +21,3 @@ export type QuizQuestion = {
 export type Answers = {
   [key: string]: string;
 };
-
-    
