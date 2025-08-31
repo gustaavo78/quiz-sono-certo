@@ -74,6 +74,7 @@ export default function Home() {
                 <Carousel
                   opts={{
                     align: "start",
+                    loop: true,
                   }}
                   className="w-full"
                 >
@@ -128,6 +129,42 @@ export default function Home() {
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
                             </div>
                             <p className="text-muted-foreground italic text-sm">"Eu vivia na base do café, achando que dormir era para os fracos. Hoje, vejo que um bom sono é meu maior investimento. Me sinto mais jovem, focada e, honestamente, muito mais bonita."</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                    <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <Card className="bg-card/70">
+                          <CardContent className="flex flex-col items-center text-center p-6">
+                            <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                              <AvatarImage src="https://i.imgur.com/A9LT8Wg.jpg" data-ai-hint="woman selfie" />
+                              <AvatarFallback>FL</AvatarFallback>
+                            </Avatar>
+                            <h4 className="font-bold text-lg">Fernanda L.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">Salvador, BA</p>
+                             <div className="flex justify-center items-center mb-3">
+                                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                            </div>
+                            <p className="text-muted-foreground italic text-sm">"Eu me olhava no espelho e via o estresse do dia a dia no meu rosto, principalmente nas linhas de expressão. Minha pele está mais firme e com um brilho que eu não via há anos. É como se eu tivesse voltado no tempo!"</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                    <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <Card className="bg-card/70">
+                          <CardContent className="flex flex-col items-center text-center p-6">
+                            <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                              <AvatarImage src="https://i.imgur.com/obqQfTD.jpg" data-ai-hint="smiling woman" />
+                              <AvatarFallback>BM</AvatarFallback>
+                            </Avatar>
+                            <h4 className="font-bold text-lg">Beatriz M.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">Porto Alegre, RS</p>
+                             <div className="flex justify-center items-center mb-3">
+                                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                            </div>
+                            <p className="text-muted-foreground italic text-sm">"Achava que olheiras e pele flácida eram parte da idade, mas estava enganada. Mudar meus hábitos de sono fez meu rosto 'desinchar' e ganhar firmeza. Recebo elogios sobre como pareço descansada e radiante."</p>
                           </CardContent>
                         </Card>
                       </div>
