@@ -49,7 +49,11 @@ import {
   Check,
   Star,
   Clock,
-  ArrowRight
+  ArrowRight,
+  Zap,
+  Coffee,
+  HeartPulse,
+  Brain,
 } from "lucide-react";
 
 const quizQuestions: QuizQuestion[] = [
@@ -134,6 +138,38 @@ const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
+  {
+    id: 'mainGoal',
+    question: 'Qual é o seu MAIOR objetivo ao melhorar o sono?',
+    description: 'O que você mais deseja alcançar com noites de sono reparadoras?',
+    type: 'radio-card',
+    options: [
+      {
+        value: 'Mais Energia Durante o Dia',
+        label: 'Ter Energia de Verdade',
+        description: 'Chega de se arrastar. Quero disposição para viver o dia, não apenas sobreviver.',
+        icon: Zap,
+      },
+      {
+        value: 'Melhorar a Saúde e Bem-estar',
+        label: 'Saúde em Primeiro Lugar',
+        description: 'Busco fortalecer meu corpo, minha mente e meu sistema imunológico.',
+        icon: HeartPulse,
+      },
+      {
+        value: 'Aumentar Foco e Produtividade',
+        label: 'Foco de Laser',
+        description: 'Quero ter uma mente afiada para me destacar no trabalho ou nos estudos.',
+        icon: Brain,
+      },
+      {
+        value: 'Reduzir a Dependência de Cafeína',
+        label: 'Menos Café, Mais Natural',
+        description: 'Desejo acordar naturalmente disposto, sem depender de estimulantes.',
+        icon: Coffee,
+      },
+    ],
+  },
 ];
 
 
@@ -142,9 +178,9 @@ const formSchema = z.object({
   email: z.string().email({ message: "Por favor, insira um endereço de e-mail válido." }),
 });
 
-type Stage = "quiz" | "form";
+type Stage = "quiz" | "loading";
 
-const STEPS = [1, 2, 3, 4];
+const STEPS = [1, 2, 3, 4, 5];
 
 export function QuizForm() {
   const router = useRouter();
@@ -154,16 +190,41 @@ export function QuizForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { name: "", email: "" },
-  });
-
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentQuestionIndex < quizQuestions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
-      setStage("form");
+      setIsLoading(true);
+      try {
+        const quizResponses = Object.entries(answers)
+          .map(([key, value]) => {
+            const question = quizQuestions.find((q) => q.id === key);
+            return `${question?.question}: ${value}`;
+          })
+          .join("\n");
+  
+        const result = await getPersonalizedSleepRecommendations({
+          quizResponses,
+        });
+        
+        const queryParams = new URLSearchParams({
+          recommendations: result.recommendations,
+          scientificStudy: result.scientificStudy,
+          ...answers,
+        });
+  
+        router.push(`/results?${queryParams.toString()}`);
+  
+      } catch (error) {
+        console.error("Falha no processamento da IA:", error);
+        toast({
+          variant: "destructive",
+          title: "Erro",
+          description:
+            "Falha ao processar sua solicitação. Por favor, tente novamente mais tarde.",
+        });
+        setIsLoading(false);
+      }
     }
   };
 
@@ -171,44 +232,9 @@ export function QuizForm() {
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
   };
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    setIsLoading(true);
-    try {
-      await saveLead(values.name, values.email);
-
-      const quizResponses = Object.entries(answers)
-        .map(([key, value]) => {
-          const question = quizQuestions.find((q) => q.id === key);
-          return `${question?.question}: ${value}`;
-        })
-        .join("\n");
-
-      const result = await getPersonalizedSleepRecommendations({
-        quizResponses,
-      });
-      
-      const queryParams = new URLSearchParams({
-        recommendations: result.recommendations,
-        scientificStudy: result.scientificStudy,
-        ...answers,
-      });
-
-      router.push(`/results?${queryParams.toString()}`);
-
-    } catch (error) {
-      console.error("Falha no processamento da IA ou ao salvar o lead:", error);
-      toast({
-        variant: "destructive",
-        title: "Erro",
-        description:
-          "Falha ao processar sua solicitação. Por favor, tente novamente mais tarde.",
-      });
-      setIsLoading(false);
-    }
-  };
-
   const renderQuiz = () => {
     const question = quizQuestions[currentQuestionIndex];
+    const isLastQuestion = currentQuestionIndex === quizQuestions.length - 1;
     
     return (
       <Card className="w-full bg-card/70 backdrop-blur-sm border-accent/20">
@@ -241,39 +267,7 @@ export function QuizForm() {
             </div>
         </CardHeader>
         <CardContent className="p-8 pt-0">
-          {question.type === "image-choice" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {question.options.map((option) => (
-                <Card
-                  key={option.value}
-                  onClick={() => handleAnswerSelect(question.id, option.value)}
-                  className={cn(
-                    "cursor-pointer transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2 relative group",
-                    answers[question.id] === option.value
-                      ? "border-primary ring-2 ring-primary"
-                      : "border-border"
-                  )}
-                >
-                  <CardContent className="p-0">
-                    <Image
-                      src={option.image!}
-                      alt={option.label}
-                      width={400}
-                      height={300}
-                      className="rounded-t-lg object-cover aspect-[4/3] transition-transform duration-300 group-hover:scale-105"
-                      data-ai-hint={option['data-ai-hint']}
-                    />
-                    <p className="p-4 text-center font-medium text-base lg:text-lg">{option.label}</p>
-                  </CardContent>
-                  {answers[question.id] === option.value && (
-                    <div className="absolute top-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
-                        <Check className="w-5 h-5" />
-                    </div>
-                  )}
-                </Card>
-              ))}
-            </div>
-          ) : question.type === 'radio-card' ? (
+          {question.type === "radio-card" ? (
              <RadioGroup
               onValueChange={(value) => handleAnswerSelect(question.id, value)}
               value={answers[question.id]}
@@ -329,74 +323,42 @@ export function QuizForm() {
         <CardFooter className="flex-col gap-8 p-8 pt-4">
             <Button 
                 onClick={handleNext} 
-                disabled={!answers[question.id]}
+                disabled={!answers[question.id] || isLoading}
                 className="w-full sm:w-auto text-lg py-6 px-10"
                 size="lg"
             >
-                Continuar
-                <ArrowRight className="ml-2 w-5 h-5" />
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Analisando...
+                  </>
+                ) : isLastQuestion ? (
+                  "Ver Meu Diagnóstico"
+                ) : (
+                  <>
+                    Continuar
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </>
+                )}
             </Button>
         </CardFooter>
       </Card>
     );
   };
 
-  const renderForm = () => (
-    <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20">
-      <CardHeader className="text-center p-8">
-        <Sparkles className="mx-auto h-12 w-12 text-accent" />
-        <CardTitle className="text-4xl font-headline mt-4">Seu Diagnóstico Está Quase Pronto</CardTitle>
+  const renderLoading = () => (
+    <Card className="w-full max-w-lg mx-auto bg-card/70 backdrop-blur-sm border-accent/20 text-center p-8">
+      <CardHeader>
+        <Sparkles className="mx-auto h-12 w-12 text-accent animate-pulse" />
+        <CardTitle className="text-4xl font-headline mt-4">Analisando suas Respostas...</CardTitle>
         <CardDescription className="text-lg mt-2">
-          Você deu o primeiro passo. Insira seus dados para ver a análise completa e descobrir como reverter esse quadro.
+          Nossa IA está processando suas informações para criar recomendações personalizadas.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-8 pt-0">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-base">Nome</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input placeholder="Seu Nome" {...field} className="pl-12 h-12 text-base" />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-base">Email</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input placeholder="seu.email@exemplo.com" {...field} className="pl-12 h-12 text-base" />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" size="lg" className="w-full text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90" disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analisando...
-                </>
-              ) : (
-                "Ver Meu Diagnóstico Agora"
-              )}
-            </Button>
-          </form>
-        </Form>
+      <CardContent>
+        <div className="flex justify-center items-center">
+          <Loader2 className="h-16 w-16 animate-spin text-primary" />
+        </div>
       </CardContent>
     </Card>
   );
@@ -411,7 +373,7 @@ export function QuizForm() {
         transition={{ duration: 0.5 }}
       >
         {stage === 'quiz' && renderQuiz()}
-        {stage === 'form' && renderForm()}
+        {stage === 'loading' && renderLoading()}
       </motion.div>
     </AnimatePresence>
   );
