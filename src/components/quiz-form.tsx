@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 
 import type { QuizQuestion, Answers } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { getPersonalizedSleepRecommendations } from "@/ai/flows/personalized-sleep-recommendations";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -170,22 +169,17 @@ export function QuizForm() {
     } else {
       setIsLoading(true);
       try {
-        const quizResponses = Object.entries(answers)
-          .map(([key, value]) => {
-            const question = quizQuestions.find((q) => q.id === key);
-            return `${question?.question}: ${value}`;
-          })
-          .join("\n");
-  
-        const result = await getPersonalizedSleepRecommendations({
-          quizResponses,
-        });
+        // STATIC DIAGNOSIS - Replacing the AI call
+        const staticResult = {
+          recommendations: "Com base em suas respostas, percebemos que seus hábitos noturnos podem estar prejudicando a qualidade do seu sono. Recomendamos criar uma rotina relaxante antes de dormir, evitando telas e alimentos pesados. Defina um horário fixo para se deitar e acordar, mesmo aos finais de semana, para regular seu relógio biológico. Pequenas mudanças podem trazer grandes resultados para sua energia e bem-estar.",
+          scientificStudy: "Estudos demonstram que a exposição à luz azul de telas antes de dormir suprime a produção de melatonina, o hormônio do sono. Isso não apenas dificulta o adormecer, mas também reduz a qualidade do sono profundo (REM), essencial para a recuperação cerebral, consolidação da memória e regulação do humor. A privação crônica de sono de qualidade está associada a um maior risco de ansiedade, depressão e queda no desempenho cognitivo."
+        };
         
         const { sleepPattern, sleepQualityPerception, preBedHabit, dailyImpact } = answers;
 
         const queryParams = new URLSearchParams({
-          recommendations: result.recommendations,
-          scientificStudy: result.scientificStudy,
+          recommendations: staticResult.recommendations,
+          scientificStudy: staticResult.scientificStudy,
           sleepPattern: sleepPattern || "",
           sleepQualityPerception: sleepQualityPerception || "",
           preBedHabit: preBedHabit || "",
@@ -195,7 +189,7 @@ export function QuizForm() {
         router.push(`/results?${queryParams.toString()}`);
   
       } catch (error) {
-        console.error("Falha no processamento da IA:", error);
+        console.error("Falha no processamento:", error);
         toast({
           variant: "destructive",
           title: "Erro",
@@ -331,7 +325,7 @@ export function QuizForm() {
         <Sparkles className="mx-auto h-12 w-12 text-accent animate-pulse" />
         <CardTitle className="text-4xl font-headline mt-4">Analisando suas Respostas...</CardTitle>
         <CardDescription className="text-lg mt-2">
-          Nossa IA está processando suas informações para criar recomendações personalizadas.
+          Estamos preparando suas recomendações personalizadas.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -345,7 +339,7 @@ export function QuizForm() {
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={currentQuestionIndex}
+        key={isLoading ? 'loading' : currentQuestionIndex}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
