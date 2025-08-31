@@ -83,7 +83,7 @@ export default function Home() {
                         <Card className="bg-card/70">
                           <CardContent className="flex flex-col items-center text-center p-6">
                             <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                              <AvatarImage src="https://i.pravatar.cc/150?img=1" data-ai-hint="woman smiling" />
+                              <AvatarImage src="https://i.pravatar.cc/150?img=47" data-ai-hint="woman smiling" />
                               <AvatarFallback>JS</AvatarFallback>
                             </Avatar>
                             <h4 className="font-bold text-lg">Juliana S.</h4>
@@ -101,7 +101,7 @@ export default function Home() {
                         <Card className="bg-card/70">
                           <CardContent className="flex flex-col items-center text-center p-6">
                             <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                              <AvatarImage src="https://i.pravatar.cc/150?img=2" data-ai-hint="woman portrait" />
+                              <AvatarImage src="https://i.pravatar.cc/150?img=32" data-ai-hint="woman portrait" />
                               <AvatarFallback>MA</AvatarFallback>
                             </Avatar>
                             <h4 className="font-bold text-lg">Mariana A.</h4>
@@ -119,7 +119,7 @@ export default function Home() {
                         <Card className="bg-card/70">
                           <CardContent className="flex flex-col items-center text-center p-6">
                             <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                              <AvatarImage src="https://i.pravatar.cc/150?img=3" data-ai-hint="happy woman" />
+                              <AvatarImage src="https://i.pravatar.cc/150?img=40" data-ai-hint="happy woman" />
                               <AvatarFallback>CP</AvatarFallback>
                             </Avatar>
                             <h4 className="font-bold text-lg">Carla P.</h4>
