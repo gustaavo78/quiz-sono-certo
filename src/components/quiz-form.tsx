@@ -1,16 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 
 import type { QuizQuestion, Answers } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { getPersonalizedSleepRecommendations } from "@/ai/flows/personalized-sleep-recommendations";
-import { saveLead } from "@/lib/firebase";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,38 +18,23 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
 import {
   Loader2,
   BrainCircuit,
-  Lightbulb,
-  FileText,
-  Bed,
   Hourglass,
   Cloud,
-  User,
-  Mail,
-  Sparkles,
-  Check,
-  Star,
-  Clock,
-  ArrowRight,
+  Bed,
   Zap,
-  Coffee,
   HeartPulse,
   Brain,
+  Coffee,
+  Check,
+  Clock,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react";
 
 const quizQuestions: QuizQuestion[] = [
@@ -172,19 +153,12 @@ const quizQuestions: QuizQuestion[] = [
   },
 ];
 
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: "O nome deve ter pelo menos 2 caracteres." }),
-  email: z.string().email({ message: "Por favor, insira um endereço de e-mail válido." }),
-});
-
 type Stage = "quiz" | "loading";
 
 const STEPS = [1, 2, 3, 4, 5];
 
 export function QuizForm() {
   const router = useRouter();
-  const [stage, setStage] = useState<Stage>("quiz");
   const [answers, setAnswers] = useState<Answers>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -207,10 +181,15 @@ export function QuizForm() {
           quizResponses,
         });
         
+        const { sleepPattern, sleepQualityPerception, preBedHabit, dailyImpact } = answers;
+
         const queryParams = new URLSearchParams({
           recommendations: result.recommendations,
           scientificStudy: result.scientificStudy,
-          ...answers,
+          sleepPattern: sleepPattern || "",
+          sleepQualityPerception: sleepQualityPerception || "",
+          preBedHabit: preBedHabit || "",
+          dailyImpact: dailyImpact || "",
         });
   
         router.push(`/results?${queryParams.toString()}`);
@@ -366,14 +345,13 @@ export function QuizForm() {
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key={stage}
+        key={currentQuestionIndex}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.5 }}
       >
-        {stage === 'quiz' && renderQuiz()}
-        {stage === 'loading' && renderLoading()}
+        {isLoading ? renderLoading() : renderQuiz()}
       </motion.div>
     </AnimatePresence>
   );
