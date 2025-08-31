@@ -91,7 +91,7 @@ export default function Home() {
                             <div className="flex justify-center items-center mb-3">
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
                             </div>
-                            <p className="text-muted-foreground italic text-sm">"Eu gastava rios de dinheiro com cremes e tratamentos. Depois que ajustei meu sono com as dicas, minha pele está mais radiante do que nunca. O verdadeiro 'sono da beleza' existe!"</p>
+                            <p className="text-muted-foreground italic text-sm">"Minha pele vivia com um aspecto cansado e sem vida, não importava o quanto eu gastasse em produtos. Foi só quando comecei a dormir bem que vi a mágica acontecer. É o melhor segredo de beleza que já descobri!"</p>
                           </CardContent>
                         </Card>
                       </div>
@@ -109,7 +109,7 @@ export default function Home() {
                             <div className="flex justify-center items-center mb-3">
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
                             </div>
-                            <p className="text-muted-foreground italic text-sm">"As pessoas começaram a perguntar se eu tinha feito algum procedimento estético. Minha única mudança foi priorizar meu sono. As olheiras sumiram e me sinto com muito mais energia."</p>
+                            <p className="text-muted-foreground italic text-sm">"Eu estava cética, mas dei uma chance. Em poucas semanas, minhas amigas perguntaram qual 'procedimento milagroso' eu fiz. Eram minhas olheiras que sumiram! Acordar com energia de verdade não tem preço."</p>
                           </CardContent>
                         </Card>
                       </div>
@@ -127,7 +127,7 @@ export default function Home() {
                              <div className="flex justify-center items-center mb-3">
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
                             </div>
-                            <p className="text-muted-foreground italic text-sm">"Eu achava que dormir era perda de tempo. Agora vejo que é o melhor investimento para minha aparência e bem-estar. Acordo me sentindo e parecendo mais jovem."</p>
+                            <p className="text-muted-foreground italic text-sm">"Eu vivia na base do café, achando que dormir era para os fracos. Hoje, vejo que um bom sono é meu maior investimento. Me sinto mais jovem, focada e, honestamente, muito mais bonita."</p>
                           </CardContent>
                         </Card>
                       </div>
