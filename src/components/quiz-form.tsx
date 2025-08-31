@@ -376,17 +376,6 @@ export function QuizForm() {
                 Continuar
                 <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <div className="flex flex-col items-center gap-4 text-center">
-                <div className="flex items-center -space-x-2">
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=1" alt="Avatar 1" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=2" alt="Avatar 2" width={40} height={40}/>
-                    <Image className="w-12 h-12 rounded-full border-2 border-background" src="https://i.pravatar.cc/40?img=3" alt="Avatar 3" width={40-2} height={40}/>
-                </div>
-                <div className="text-base text-muted-foreground">
-                    <p>Junte-se a mais de <span className="font-bold text-foreground">10.000+</span> usuários</p>
-                    <p>que transformaram suas noites de sono.</p>
-                </div>
-            </div>
         </CardFooter>
       </Card>
     );
