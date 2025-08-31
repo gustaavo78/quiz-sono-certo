@@ -1,9 +1,19 @@
 "use client";
 
 import { QuizForm } from '@/components/quiz-form';
-import { Moon, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { Card, CardContent } from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 interface Star {
   id: number;
@@ -60,22 +70,72 @@ export default function Home() {
         
         <div className="w-full max-w-4xl mx-auto mt-12">
             <div className="bg-card/50 backdrop-blur-sm border border-border rounded-lg p-8">
-                <h3 className="text-xl font-bold text-center mb-6 text-foreground">Depoimento real</h3>
-                <div className="flex flex-col sm:flex-row items-center gap-6">
-                    <div className="flex-shrink-0 flex flex-col items-center">
-                        <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-2xl font-bold text-primary-foreground mb-2">
-                           CM
-                        </div>
-                        <p className="font-bold">Carlos Mendes</p>
-                        <p className="text-sm text-muted-foreground">São Paulo, SP</p>
-                    </div>
-                    <div className="text-center sm:text-left">
-                        <div className="flex justify-center sm:justify-start items-center mb-2">
-                            {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />)}
-                        </div>
-                        <p className="text-muted-foreground italic">"Depois de 2 anos tentando de tudo para dormir, incluindo remédios fortes, encontrei este programa. Em apenas 9 dias, já conseguia adormecer em menos de 15 minutos. A técnica de respiração 4-7-8 mudou minha vida completamente!"</p>
-                    </div>
-                </div>
+                <h3 className="text-2xl font-bold text-center mb-8 text-foreground">O que nossas usuárias dizem sobre o sono e a beleza</h3>
+                <Carousel
+                  opts={{
+                    align: "start",
+                  }}
+                  className="w-full"
+                >
+                  <CarouselContent>
+                    <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <Card className="bg-card/70">
+                          <CardContent className="flex flex-col items-center text-center p-6">
+                            <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                              <AvatarImage src="https://i.pravatar.cc/150?img=1" data-ai-hint="woman smiling" />
+                              <AvatarFallback>JS</AvatarFallback>
+                            </Avatar>
+                            <h4 className="font-bold text-lg">Juliana S.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">Rio de Janeiro, RJ</p>
+                            <div className="flex justify-center items-center mb-3">
+                                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                            </div>
+                            <p className="text-muted-foreground italic text-sm">"Eu gastava rios de dinheiro com cremes e tratamentos. Depois que ajustei meu sono com as dicas, minha pele está mais radiante do que nunca. O verdadeiro 'sono da beleza' existe!"</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                     <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <Card className="bg-card/70">
+                          <CardContent className="flex flex-col items-center text-center p-6">
+                            <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                              <AvatarImage src="https://i.pravatar.cc/150?img=2" data-ai-hint="woman portrait" />
+                              <AvatarFallback>MA</AvatarFallback>
+                            </Avatar>
+                            <h4 className="font-bold text-lg">Mariana A.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">Belo Horizonte, MG</p>
+                            <div className="flex justify-center items-center mb-3">
+                                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                            </div>
+                            <p className="text-muted-foreground italic text-sm">"As pessoas começaram a perguntar se eu tinha feito algum procedimento estético. Minha única mudança foi priorizar meu sono. As olheiras sumiram e me sinto com muito mais energia."</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                     <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1">
+                        <Card className="bg-card/70">
+                          <CardContent className="flex flex-col items-center text-center p-6">
+                            <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
+                              <AvatarImage src="https://i.pravatar.cc/150?img=3" data-ai-hint="happy woman" />
+                              <AvatarFallback>CP</AvatarFallback>
+                            </Avatar>
+                            <h4 className="font-bold text-lg">Carla P.</h4>
+                            <p className="text-sm text-muted-foreground mb-3">Curitiba, PR</p>
+                             <div className="flex justify-center items-center mb-3">
+                                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                            </div>
+                            <p className="text-muted-foreground italic text-sm">"Eu achava que dormir era perda de tempo. Agora vejo que é o melhor investimento para minha aparência e bem-estar. Acordo me sentindo e parecendo mais jovem."</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
             </div>
         </div>
 
