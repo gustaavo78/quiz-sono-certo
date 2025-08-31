@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // This is to allow cross-origin requests in development environments.
+    // The value will be injected by the development environment.
+    allowedDevOrigins: process.env.ALLOWED_DEV_ORIGINS?.split(',') || [],
+  },
 };
 
 export default nextConfig;
