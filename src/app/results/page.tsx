@@ -195,7 +195,7 @@ function ResultsContent() {
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
                   <p className="text-lg text-primary-foreground/90 mb-6">
-                    Por ter completado o quiz, você ganhou um desconto exclusivo no Manual Sleep Savior, seu guia completo para noites revitalizantes e dias cheios de energia.
+                    Por ter completado o quiz, você ganhou um desconto exclusivo no Manual Sono Sereno, seu guia completo para noites revitalizantes e dias cheios de energia.
                   </p>
                   <div className="p-6 bg-black/20 rounded-lg italic text-center text-xl">
                     "O sono é o melhor de todos os remédios." - <span className="font-semibold">Dalai Lama</span>
@@ -210,7 +210,7 @@ function ResultsContent() {
             </div>
             <footer className="text-center mt-12 text-sm text-muted-foreground">
                 <p>
-                  &copy; {new Date().getFullYear()} Sleep Savior. Todos os direitos
+                  &copy; {new Date().getFullYear()} Sono Sereno. Todos os direitos
                   reservados.
                 </p>
             </footer>

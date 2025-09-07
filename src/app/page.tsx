@@ -120,7 +120,7 @@ export default function Home() {
                         <Card className="bg-card/70">
                           <CardContent className="flex flex-col items-center text-center p-6">
                             <Avatar className="w-20 h-20 mb-4 border-2 border-primary">
-                              <AvatarImage src="https://i.imgur.com/ZlUp0rU.jpg" data-ai-hint="happy woman" />
+                              <AvatarImage src="https://i.imgur.com/QAqzQAE.jpg" data-ai-hint="happy woman" />
                               <AvatarFallback>CP</AvatarFallback>
                             </Avatar>
                             <h4 className="font-bold text-lg">Carla P.</h4>
@@ -178,7 +178,7 @@ export default function Home() {
 
         <footer className="text-center mt-12 text-sm text-muted-foreground">
             <p>
-              &copy; {new Date().getFullYear()} Sleep Savior. Todos os direitos
+              &copy; {new Date().getFullYear()} Sono Sereno. Todos os direitos
               reservados.
             </p>
         </footer>

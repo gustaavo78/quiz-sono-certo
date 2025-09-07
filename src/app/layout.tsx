@@ -3,7 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Quiz Salvador do Sono',
+  title: 'Quiz Sono Sereno',
   description: 'Descubra o seu caminho para um sono melhor com nosso quiz personalizado.',
 };
 
