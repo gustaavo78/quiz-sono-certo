@@ -152,8 +152,6 @@ const quizQuestions: QuizQuestion[] = [
   },
 ];
 
-type Stage = "quiz" | "loading";
-
 const STEPS = [1, 2, 3, 4, 5];
 
 export function QuizForm() {
@@ -296,16 +294,11 @@ export function QuizForm() {
         <CardFooter className="flex-col gap-8 p-8 pt-4">
             <Button 
                 onClick={handleNext} 
-                disabled={!answers[question.id] || isLoading}
+                disabled={!answers[question.id]}
                 className="w-full sm:w-auto text-lg py-6 px-10"
                 size="lg"
             >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analisando...
-                  </>
-                ) : isLastQuestion ? (
+                {isLastQuestion ? (
                   "Ver Meu Diagnóstico"
                 ) : (
                   <>
@@ -350,3 +343,5 @@ export function QuizForm() {
     </AnimatePresence>
   );
 }
+
+    
