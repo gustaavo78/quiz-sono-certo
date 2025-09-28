@@ -184,13 +184,13 @@ function ResultsContent() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
+              <Card className="bg-card/70 backdrop-blur-sm">
                 <CardHeader className="p-8 pb-4">
                   <FileText className="w-10 h-10 text-accent" />
                   <CardTitle className="text-3xl mt-4">Chega de Noites em Claro e Dias sem Energia</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
-                  <p className="text-lg text-primary-foreground/90 mb-6">
+                  <p className="text-lg text-muted-foreground mb-6">
                     Seu diagnóstico mostrou que é hora de agir. O Manual Sono Sereno é o caminho definitivo para você reconquistar suas noites de paz e seus dias de produtividade e bem-estar.
                   </p>
                   <div className="p-6 bg-black/20 rounded-lg italic text-center text-xl">
