@@ -16,10 +16,10 @@ export default function RootLayout({
   // O código JS para desabilitar a cópia é codificado em Base64
   // para não ser imediatamente óbvio.
   const antiCopyScript = `
-    const decodedScript = atob('Zocument.addEventListener("contextmenu", (e) => e.preventDefault()); document.addEventListener("keydown", (e) => { if (e.ctrlKey || e.metaKey) { switch (e.keyCode) { case 83: case 85: case 73: case 67: e.preventDefault(); break; } } if (e.keyCode === 123) { e.preventDefault(); } });');
+    const decodedScript = atob('document.addEventListener("contextmenu", (e) => e.preventDefault()); document.addEventListener("keydown", (e) => { if (e.ctrlKey || e.metaKey) { switch (e.keyCode) { case 83: case 85: case 73: case 67: e.preventDefault(); break; } } if (e.keyCode === 123) { e.preventDefault(); } });');
     const script = document.createElement('script');
     script.innerHTML = decodedScript;
-    document.body.appendChild(script);
+    document.head.appendChild(script);
   `;
 
   return (
