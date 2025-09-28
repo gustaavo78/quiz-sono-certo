@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
-  title: 'Quiz Sono Sereno',
+  title: 'Sono Sereno',
   description: 'Descubra o seu caminho para um sono melhor com nosso quiz personalizado.',
 };
 
@@ -12,6 +13,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // O código JS para desabilitar a cópia é codificado em Base64
+  // para não ser imediatamente óbvio.
+  const antiCopyScript = `
+    const decodedScript = atob('Zocument.addEventListener("contextmenu", (e) => e.preventDefault()); document.addEventListener("keydown", (e) => { if (e.ctrlKey || e.metaKey) { switch (e.keyCode) { case 83: case 85: case 73: case 67: e.preventDefault(); break; } } if (e.keyCode === 123) { e.preventDefault(); } });');
+    const script = document.createElement('script');
+    script.innerHTML = decodedScript;
+    document.body.appendChild(script);
+  `;
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -25,6 +35,9 @@ export default function RootLayout({
       <body className="font-body antialiased">
         {children}
         <Toaster />
+        <Script id="anti-copy" strategy="afterInteractive">
+          {antiCopyScript}
+        </Script>
       </body>
     </html>
   );
