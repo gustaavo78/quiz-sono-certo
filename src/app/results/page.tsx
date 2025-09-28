@@ -96,10 +96,6 @@ function ResultsContent() {
     dailyImpact,
   ]);
 
-  const restartQuiz = () => {
-    router.push("/");
-  };
-
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background font-sans text-foreground">
         <div className="absolute inset-0 z-0 h-full w-full bg-background bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
@@ -191,11 +187,11 @@ function ResultsContent() {
               <Card className="bg-gradient-to-br from-primary/80 to-primary/50 border-accent/50 text-primary-foreground">
                 <CardHeader className="p-8 pb-4">
                   <FileText className="w-10 h-10 text-accent" />
-                  <CardTitle className="text-3xl mt-4">Sua Jornada para um Sono Perfeito Começa Agora</CardTitle>
+                  <CardTitle className="text-3xl mt-4">Chega de Noites em Claro e Dias sem Energia</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
                   <p className="text-lg text-primary-foreground/90 mb-6">
-                    Por ter completado o quiz, você ganhou um desconto exclusivo no Manual Sono Sereno, seu guia completo para noites revitalizantes e dias cheios de energia.
+                    Seu diagnóstico mostrou que é hora de agir. O Manual Sono Sereno é o caminho definitivo para você reconquistar suas noites de paz e seus dias de produtividade e bem-estar.
                   </p>
                   <div className="p-6 bg-black/20 rounded-lg italic text-center text-xl">
                     "O sono é o melhor de todos os remédios." - <span className="font-semibold">Dalai Lama</span>
@@ -203,7 +199,7 @@ function ResultsContent() {
                 </CardContent>
                 <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-2">
                     <Button size="lg" className="w-full sm:w-auto text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
-                        Garantir Desconto para Minha Saúde
+                        Quero Meu Sono e Minha Saúde de Volta!
                     </Button>
                 </CardFooter>
               </Card>
