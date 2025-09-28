@@ -173,7 +173,7 @@ export function QuizForm() {
           scientificStudy: "Estudos demonstram que a exposição à luz azul de telas antes de dormir suprime a produção de melatonina, o hormônio do sono. Isso não apenas dificulta o adormecer, mas também reduz a qualidade do sono profundo (REM), essencial para a recuperação cerebral, consolidação da memória e regulação do humor. A privação crônica de sono de qualidade está associada a um maior risco de ansiedade, depressão e queda no desempenho cognitivo."
         };
         
-        const { sleepPattern, sleepQualityPerception, preBedHabit, dailyImpact } = answers;
+        const { sleepPattern, sleepQualityPerception, preBedHabit, dailyImpact, mainGoal } = answers;
 
         const queryParams = new URLSearchParams({
           recommendations: staticResult.recommendations,
@@ -182,6 +182,7 @@ export function QuizForm() {
           sleepQualityPerception: sleepQualityPerception || "",
           preBedHabit: preBedHabit || "",
           dailyImpact: dailyImpact || "",
+          mainGoal: mainGoal || "",
         });
   
         router.push(`/results?${queryParams.toString()}`);
@@ -343,5 +344,7 @@ export function QuizForm() {
     </AnimatePresence>
   );
 }
+
+    
 
     

@@ -41,14 +41,15 @@ function ResultsContent() {
     const feedback = [];
     if (
       sleepPattern &&
-      ["Despertares Constantes", "Cansaço ao Acordar"].includes(sleepPattern)
+      ["Despertares Constantes", "Cansaço ao Acordar", "Mente Inquieta", "Dificuldade para Começar"].includes(sleepPattern)
     ) {
       feedback.push({
         icon: ThumbsDown,
-        text: "Despertar constantemente ou acordar cansado são sinais claros de que seu sono não está sendo reparador.",
+        text: `Seu padrão de "${sleepPattern}" é um sinal claro de que seu sono não está sendo reparador como deveria.`,
         isGood: false,
       });
     }
+
     if (
       sleepQualityPerception &&
       ["Raramente", "Nunca"].includes(sleepQualityPerception)
@@ -58,36 +59,47 @@ function ResultsContent() {
         text: "A percepção de que seu sono não recupera suas energias é um forte alerta para a saúde.",
         isGood: false,
       });
-    } else if (sleepQualityPerception === "Sim, acordo renovado") {
+    } else if (sleepQualityPerception && ["Sim, acordo renovado", "Às vezes"].includes(sleepQualityPerception)) {
       feedback.push({
         icon: ThumbsUp,
-        text: "Sentir-se renovado ao acordar é excelente. Vamos manter isso!",
+        text: `Sentir-se renovado ao acordar, mesmo que ${sleepQualityPerception === 'Às vezes' ? 'apenas às vezes' : 'sempre'}, é um ótimo sinal. Vamos trabalhar para que isso seja constante!`,
         isGood: true,
       });
     }
+
     if (
       preBedHabit &&
       ["Tela do Celular/TV", "Trabalho/Estudo", "Comendo"].includes(preBedHabit)
     ) {
       feedback.push({
         icon: ThumbsDown,
-        text: "Atividades estimulantes ou comer antes de dormir são grandes inimigos de uma boa noite de sono.",
+        text: `Seu hábito de usar "${preBedHabit}" antes de dormir é um dos maiores sabotadores de uma boa noite de sono.`,
         isGood: false,
       });
     } else if (preBedHabit === "Relaxando sem telas") {
       feedback.push({
         icon: ThumbsUp,
-        text: "Relaxar sem o uso de telas é um dos melhores hábitos que você pode ter para seu sono.",
+        text: "Relaxar sem o uso de telas é um dos melhores hábitos que você pode ter para seu sono. Parabéns!",
         isGood: true,
       });
     }
-    if (dailyImpact && ["Todos os Anteriores"].includes(dailyImpact)) {
-      feedback.push({
-        icon: ThumbsDown,
-        text: "Sentir todos os impactos negativos da falta de sono é um sinal grave de que seu corpo e mente estão no limite.",
-        isGood: false,
-      });
+
+    if (dailyImpact) {
+        if (dailyImpact === "Todos os Anteriores") {
+            feedback.push({
+                icon: ThumbsDown,
+                text: "Sentir todos os impactos negativos da falta de sono é um sinal grave de que seu corpo e mente estão no limite.",
+                isGood: false,
+            });
+        } else {
+             feedback.push({
+                icon: ThumbsDown,
+                text: `Sofrer com "${dailyImpact}" mostra como uma noite ruim está impactando diretamente sua qualidade de vida.`,
+                isGood: false,
+            });
+        }
     }
+    
     return feedback;
   }, [
     sleepPattern,
@@ -185,21 +197,21 @@ function ResultsContent() {
               </Card>
 
               <Card className="bg-card/70 backdrop-blur-sm">
-                <CardHeader className="p-8 pb-4">
+                <CardHeader className="p-8 pb-4 items-center text-center">
                   <FileText className="w-10 h-10 text-accent" />
                   <CardTitle className="text-3xl mt-4">Chega de Noites em Claro e Dias sem Energia</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-0">
-                  <p className="text-lg text-muted-foreground mb-6">
-                    Seu diagnóstico mostrou que é hora de agir. O Manual Sono Sereno é o caminho definitivo para você reconquistar suas noites de paz e seus dias de produtividade e bem-estar.
+                  <p className="text-lg text-muted-foreground mb-6 text-center">
+                    Seu diagnóstico mostrou que é hora de agir. O Manual Sono Sereno é o caminho definitivo para você reconquistar suas noites de paz e seus dias de produtividade e bem-estar. Esta é uma oferta especial de lançamento.
                   </p>
                   <div className="p-6 bg-black/20 rounded-lg italic text-center text-xl">
                     "O sono é o melhor de todos os remédios." - <span className="font-semibold">Dalai Lama</span>
                   </div>
                 </CardContent>
-                <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-2">
+                <CardFooter className="flex-col sm:flex-row gap-4 p-8 pt-2 justify-center">
                     <Button size="lg" className="w-full sm:w-auto text-lg py-7 bg-accent text-accent-foreground hover:bg-accent/90">
-                        Quero Meu Sono e Minha Saúde de Volta!
+                        Garantir Desconto para Minha Saúde
                     </Button>
                 </CardFooter>
               </Card>
@@ -222,3 +234,5 @@ export default function ResultsPage() {
     </Suspense>
   );
 }
+
+    
